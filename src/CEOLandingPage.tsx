@@ -167,6 +167,25 @@ const footerSocials = [
     hoverBg: "hover:bg-[#25d366]/20",
   },
 ];
+const footerEcosystemLinks = [
+  { label: "ASKOXY.AI", href: "https://www.askoxy.ai/" },
+  { label: "BLOGS", href: "https://www.askoxy.ai/myblogs" },
+
+  { label: "JOBS", href: "https://www.askoxy.ai/viewjobdetails/default/ALL" },
+  { label: "RADHAI", href: "https://www.askoxy.ai/radhAI" },
+  { label: "OXYNEWS", href: "https://www.askoxy.ai/oxynews" },
+  { label: "OXYJOURNEYS", href: "https://www.oxyjourneys.com/" },
+  { label: "BUY GOLD & SILVER", href: "https://www.oxygold.ai/" },
+  { label: "LENDER", href: "https://www.user.oxyloans.com/register" },
+  { label: "BORROWER", href: "https://www.user.oxyloans.com/borrower_register" },
+  { label: "OXYBRICKS", href: "https://www.oxybricks.world/interact/register/" },
+  { label: "STUDY ABROAD", href: "https://www.askoxy.ai/studyabroad" },
+  { label: "BHARATH AI STORE", href: "https://www.askoxy.ai/bharath-aistore" },
+  { label: "OXYGLOBAL.TECH", href: "https://www.oxyglobal.tech/" },
+  { label: "OXYCHAIN", href: "http://bmv.money:2750/" },
+  { label: "OXYFINSERV", href: "https://www.oxyfinserv.com/" },
+  { label: "OXYLOANS", href: "https://oxyloans.com/" },
+];
 const OPPORTUNITY_CARDS = [
   // { name: "We Are Hiring", image:"https://i.ibb.co/LDrHRYcn/Hyderabad-Metro-Hiring-Banner.png", href: "https://www.askoxy.ai/main/askoxyjobs/cad94b21-9f6d-4dc1-9283-02505af3f132", external: true },
   {
@@ -3278,15 +3297,15 @@ export default function CEOLandingPage({
                 <p className="mx-auto mt-4 max-w-[720px] text-[14px] font-semibold leading-7 text-white/[0.82] sm:text-[15px] sm:leading-8 lg:mx-0 lg:max-w-[650px]">
                   {OFFICE_ADDRESS}
                 </p>
-                <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap lg:items-start">
+                <div className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:flex-wrap lg:items-start">
                   <a
                     href={TOLL_FREE_TEL}
                     aria-label={`Call Toll Free Helpline ${TOLL_FREE_DISPLAY} — 24/7, 365 Days Available`}
-                    className={`group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full border border-[#ffd8b5]/50 bg-gradient-to-r from-[#ffd8b5] to-[#ffbe85] px-5 py-2.5 text-[12px] font-extrabold text-[#211b67] shadow-[0_10px_24px_rgba(255,180,100,.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-white sm:text-[13px] ${focus}`}
+                    className={`group inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full border border-[#ffd8b5]/50 bg-gradient-to-r from-[#ffd8b5] to-[#ffbe85] px-3.5 py-1.5 text-[11px] font-extrabold text-[#211b67] shadow-[0_8px_18px_rgba(255,180,100,.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-white sm:text-xs ${focus}`}
                   >
-                    <PhoneCall className="h-4 w-4 text-[#211b67] animate-pulse" />
+                    <PhoneCall className="h-3.5 w-3.5 text-[#211b67] animate-pulse" />
                     <span>Toll Free: {TOLL_FREE_DISPLAY}</span>
-                    <span className="rounded-full bg-[#211b67]/15 px-2 py-0.5 text-[10px] font-extrabold text-[#211b67]">
+                    <span className="rounded-full bg-[#211b67]/15 px-1.5 py-0.5 text-[9.5px] font-extrabold text-[#211b67]">
                       24/7 · 365 Days
                     </span>
                   </a>
@@ -3295,10 +3314,10 @@ export default function CEOLandingPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Open office address in Google Maps"
-                    className={`group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/[0.22] bg-white px-5 py-2.5 text-[12px] font-extrabold text-[#211b67] shadow-[0_10px_24px_rgba(15,10,50,.10)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#fff8f4] sm:text-[13px] ${focus}`}
+                    className={`group inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full border border-white/[0.22] bg-white px-4 py-1.5 text-[11px] font-extrabold text-[#211b67] shadow-[0_8px_18px_rgba(15,10,50,.10)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#fff8f4] sm:text-xs ${focus}`}
                   >
                     Open in Google Maps
-                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                   {/* <a
                     href={WALKIN_MAP_URL}
@@ -3314,9 +3333,9 @@ export default function CEOLandingPage({
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
                     aria-label={`Email ${CONTACT_EMAIL}`}
-                    className={`group inline-flex min-h-[44px] max-w-full items-center justify-center gap-2.5 rounded-full border border-white/[0.20] bg-white/[0.08] px-5 py-2.5 text-[12px] font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/[0.38] hover:bg-white/[0.14] sm:text-[13px] ${focus}`}
+                    className={`group inline-flex min-h-[36px] max-w-full items-center justify-center gap-2 rounded-full border border-white/[0.20] bg-white/[0.08] px-4 py-1.5 text-[11px] font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/[0.38] hover:bg-white/[0.14] sm:text-xs ${focus}`}
                   >
-                    <MailIcon />
+                    <MailIcon className="h-4 w-4 shrink-0" />
                     <span className="break-all">{CONTACT_EMAIL}</span>
                   </a>
                 </div>
@@ -3329,7 +3348,22 @@ export default function CEOLandingPage({
           FOOTER
       ===================================================== */}
       <footer className="border-t border-white/[0.12] bg-transparent py-8 text-white">
-        <div className="tvrk-container mx-auto space-y-6">
+        <div className="tvrk-container mx-auto space-y-5 text-center">
+          <nav aria-label="OXY Ecosystem and Platform Links">
+            <ul className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5">
+              {footerEcosystemLinks.map((item) => (
+                <li key={item.href}>
+                  <External
+                    href={item.href}
+                    className="inline-block text-[11px] font-medium leading-5 text-white/[0.76] transition-colors duration-150 hover:text-white sm:text-xs"
+                  >
+                    {item.label}
+                  </External>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           {/* TOLL FREE HELPLINE SUPPORT IN FOOTER */}
           {/* <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm sm:flex-row sm:p-5">
             <div className="flex items-center gap-3.5 text-center sm:text-left">
@@ -3368,63 +3402,70 @@ export default function CEOLandingPage({
             </a>
           </div> */}
 
-          <div className="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
-            <div className="flex flex-col items-center sm:items-start">
-              <p className="font-display text-sm font-bold text-white">
-                Radhakrishna T
-              </p>
-              <p className="mt-0.5 text-[11px] font-semibold text-white/[0.78]">
-                CEO & Co-Founder
-              </p>
-              {/* Small Social Media Icons */}
-              <div
-                className="mt-3 flex items-center gap-2"
-                role="group"
-                aria-label="Connect with Radhakrishna T on social media"
-              >
-                {footerSocials.map((item) => (
-                  <External
-                    key={item.name}
-                    href={item.href}
-                    ariaLabel={`Visit Radhakrishna T on ${item.name}`}
-                    className={`grid h-7 w-7 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition-all duration-200 hover:scale-110 ${item.hoverBorder} ${item.hoverBg} hover:text-white active:scale-95`}
-                  >
-                    {item.name === "WhatsApp" ? (
-                      <WhatsAppIcon className="h-3.5 w-3.5" />
-                    ) : (
-                      <SocialIcon name={item.name} className="h-3.5 w-3.5" />
-                    )}
-                    <span className="sr-only">{item.name}</span>
-                  </External>
-                ))}
-              </div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <div
+              className="flex items-center gap-2"
+              role="group"
+              aria-label="Connect on social media"
+            >
+              {footerSocials.map((item) => (
+                <External
+                  key={item.name}
+                  href={item.href}
+                  ariaLabel={`Visit ${item.name}`}
+                  className={`grid h-7 w-7 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition-all duration-200 hover:scale-110 ${item.hoverBorder} ${item.hoverBg} hover:text-white active:scale-95`}
+                >
+                  {item.name === "WhatsApp" ? (
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                  ) : (
+                    <SocialIcon name={item.name} className="h-3.5 w-3.5" />
+                  )}
+                  <span className="sr-only">{item.name}</span>
+                </External>
+              ))}
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="inline-flex items-center gap-1 text-[10px] font-medium leading-5 text-white/[0.72] transition-colors hover:text-white"
-                title="Scroll to top of page"
-                aria-label="Scroll to top of page"
-              >
-                <ArrowUp className="h-2.5 w-2.5" /> Back to Top
-              </button>
-              <span className="hidden text-white/30 sm:inline">•</span>
-              <p className="text-[10px] font-medium leading-5 text-white/[0.72]">
-                © {new Date().getFullYear()} Radhakrishna T. All rights
-                reserved.
-              </p>
-              <External
-                href={HIDDEN_DRIVE_URL}
-                ariaLabel="Open shared Drive file"
-                className="group grid h-5 w-5 shrink-0 place-items-center rounded-full opacity-[0.16] transition hover:opacity-60 focus:opacity-100"
-              >
-                <span
-                  aria-hidden="true"
-                  className="block h-[3px] w-[3px] rounded-full bg-white"
-                />
-              </External>
-            </div>
+            <span className="text-white/30" aria-hidden="true">
+              •
+            </span>
+            {/* <a
+              href={TOLL_FREE_TEL}
+              aria-label={`Call Toll Free Helpline ${TOLL_FREE_DISPLAY} — 24/7 Available`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#ffd8b5]/35 bg-[#ffd8b5]/10 px-3 py-1 text-[11px] font-semibold leading-4 text-[#ffd8b5] transition-colors duration-150 hover:border-[#ffd8b5]/60 hover:bg-[#ffd8b5]/20 hover:text-white sm:text-xs"
+            >
+              <PhoneCall className="h-3 w-3 shrink-0" />
+              <span>Toll Free: {TOLL_FREE_DISPLAY}</span>
+              <span className="text-[10px] font-bold text-emerald-300">
+                24/7
+              </span>
+            </a>
+            <span className="text-white/30" aria-hidden="true">
+              •
+            </span> */}
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium leading-5 text-white/[0.76] transition-colors duration-150 hover:text-white sm:text-xs"
+              title="Scroll to top of page"
+              aria-label="Scroll to top of page"
+            >
+              <ArrowUp className="h-3 w-3" /> Back to Top
+            </button>
+          </div>
+
+          <div className="flex items-center justify-center gap-2">
+            <p className="text-[11px] font-medium leading-5 text-white/[0.72]">
+              © {new Date().getFullYear()} Radhakrishna T. All rights reserved.
+            </p>
+            <External
+              href={HIDDEN_DRIVE_URL}
+              ariaLabel="Open shared Drive file"
+              className="group grid h-5 w-5 shrink-0 place-items-center rounded-full opacity-[0.16] transition hover:opacity-60 focus:opacity-100"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-[3px] w-[3px] rounded-full bg-white"
+              />
+            </External>
           </div>
         </div>
       </footer>
