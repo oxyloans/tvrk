@@ -1233,38 +1233,136 @@ function OpportunityCards() {
 ========================================================= */
 const LOAN_APPLY_URL =
   "https://www.oxyjourneys.com/br-loan-application?utm=TvRadhakrishna";
-type LoansHeroCardProps = {
-  onExploreEcosystem: () => void;
-};
+  
+// type LoansHeroCardProps = {
+//   onExploreEcosystem: () => void;
+// };
 
-function LoansHeroCard({ onExploreEcosystem }: LoansHeroCardProps) {
+function LoansHeroCard() {
+  const [ecosystemLinkOpen, setEcosystemLinkOpen] = useState(false);
+  const [ecosystemOpen, setEcosystemOpen] = useState(false);
+
   return (
-    <div className="lhc-wrap">
-      <div className="lhc-ring">
-        <div className="lhc-card">
-          <div aria-hidden="true" className="lhc-glow" />
-          <div className="lhc-grid">
+    <>
+      <div className="lhc-wrap">
+        <style>{`
+        .lhc-wrap{margin-top:14px;width:100%;max-width:752px}
+        .lhc-ring{position:relative;padding:1.5px;border-radius:16px;background:linear-gradient(120deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2);background-size:300% 300%;animation:lhc-ring 9s ease-in-out infinite}
+        .lhc-card{position:relative;overflow:hidden;border-radius:14.5px;background:#2a1f7a;padding:12px 16px;color:#fff}
+        .lhc-glow{position:absolute;top:-48px;right:-48px;width:136px;height:136px;border-radius:50%;background:rgba(168,240,210,.14);filter:blur(34px);pointer-events:none}
+        .lhc-grid{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px 18px}
+        .lhc-text{min-width:0;flex:1 1 auto}
+        .lhc-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+        .lhc-tag{display:inline-flex;align-items:center;gap:6px;padding:3.5px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1d1550;background:linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2);background-size:300% 100%;box-shadow:0 0 12px rgba(168,240,210,.38),inset 0 1px 0 rgba(255,255,255,.6);animation:lhc-flow 6s ease-in-out infinite}
+        .lhc-dot{width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#1d1550;animation:lhc-dot 1.4s ease-in-out infinite}
+        .lhc-loan-title{display:block;margin:4px 0 0;font-family:'Sora','Segoe UI',Arial,sans-serif;font-size:clamp(2rem,3vw,2.5rem);font-weight:900;line-height:1;letter-spacing:-.045em;background:linear-gradient(100deg,#a8f0d2 0%,#ffffff 48%,#c9b6ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:lhc-shine 7s ease-in-out infinite}
+        .lhc-amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:5px 0 0;font-family:'Sora','Segoe UI',Arial,sans-serif;font-size:clamp(1rem,1.55vw,1.25rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;color:rgba(255,255,255,.88)}
+        .lhc-amount-label{font-size:.76em;font-weight:700;color:rgba(255,255,255,.72)}
+        .lhc-amount-value{color:#c9b6ff;white-space:nowrap}
+        .lhc-nowrap{white-space:nowrap}
+        .lhc-to{font-size:.66em}
+        .lhc-inr{display:inline-block;margin-right:.05em;font-family:'Noto Sans','Segoe UI','Nirmala UI',Roboto,Arial,sans-serif;font-weight:800;color:#a8f0d2;-webkit-text-fill-color:#a8f0d2;background:none}
+        .lhc-sub{margin:4px 0 0;font-size:11.5px;font-weight:600;line-height:1.4;color:rgba(255,255,255,.78)}
+        .lhc-actions{display:flex;flex-shrink:0;flex-direction:column;align-items:stretch;gap:7px;width:min(235px,30vw)}
+        .lhc-action-row{display:flex;align-items:center;gap:8px}
+        .lhc-btn{box-sizing:border-box;display:inline-flex;cursor:pointer;font-family:inherit;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .2s ease,background .2s ease,color .2s ease}
+        .lhc-btn svg{width:14px;height:14px;flex-shrink:0}
+        .lhc-apply{flex:1;background:#a8f0d2;color:#0b3d2c;border:0;animation:lhc-pulse 2.4s ease-out infinite}
+        .lhc-apply:hover{background:#ffffff;color:#0b3d2c;transform:translateY(-1.5px)}
+        .lhc-info{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border:1px solid rgba(201,182,255,.65);background:rgba(255,255,255,.08);color:#ffffff}
+        .lhc-info span{display:grid;width:17px;height:17px;place-items:center;border:1.5px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-size:11px;font-weight:800;line-height:1}
+        .lhc-info:hover,.lhc-info[aria-expanded="true"]{border-color:#c9b6ff;background:#c9b6ff;color:#1d1550;transform:translateY(-1.5px)}
+        .lhc-link-card{padding:9px 10px;border:1px solid rgba(201,182,255,.45);border-radius:10px;background:rgba(29,21,80,.96);box-shadow:0 10px 24px rgba(10,5,30,.24);animation:lhc-link-in .2s cubic-bezier(.2,.8,.2,1) both}
+        .lhc-link-card>span{display:block;margin:0 0 5px 2px;color:rgba(255,255,255,.65);font-size:9px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+        .lhc-link-card a{display:flex;width:100%;min-width:0;align-items:center;justify-content:space-between;gap:9px;padding:0;color:#ffffff;font:inherit;text-align:left;text-decoration:none}
+        .lhc-link-copy{display:grid;gap:2px;min-width:0}
+        .lhc-link-copy strong,.lhc-link-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .lhc-link-copy strong{color:#ffffff;font-size:11px}
+        .lhc-link-copy small{color:rgba(255,255,255,.65);font-size:9px;font-weight:700}
+        .lhc-link-action{flex:0 0 auto;padding:5px 8px;border-radius:7px;background:rgba(201,182,255,.18);color:#d8ccff;font-size:9px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+        .lhc-link-card a:hover .lhc-link-copy strong{color:#c9b6ff}
+        .lhc-link-card a:hover .lhc-link-action{background:rgba(201,182,255,.28)}
+        .lhc-link-card a:focus-visible{outline:2px solid #c9b6ff;outline-offset:3px;border-radius:4px}
+        .lhc-btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+        @keyframes lhc-ring{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lhc-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lhc-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lhc-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+        @keyframes lhc-pulse{0%{box-shadow:0 0 0 0 rgba(168,240,210,.5)}70%{box-shadow:0 0 0 9px rgba(168,240,210,0)}100%{box-shadow:0 0 0 0 rgba(168,240,210,0)}}
+        @keyframes lhc-link-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+        @media(max-width:1279px) and (min-width:1024px){
+          .lhc-card{padding:12px 15px}
+          .lhc-grid{flex-direction:column;align-items:stretch;gap:11px}
+          .lhc-actions{width:100%}
+          .lhc-action-row .lhc-apply{width:100%}
+        }
+        @media(max-width:1023px) and (min-width:768px){
+          .lhc-card{padding:12px 15px}
+          .lhc-grid{gap:12px}
+          .lhc-loan-title{font-size:2rem}
+          .lhc-amount{font-size:clamp(.98rem,1.8vw,1.15rem)}
+          .lhc-btn{padding:7px 12px;font-size:12px}
+        }
+        @media(max-width:767px){
+          .lhc-card{padding:12px 14px}
+          .lhc-grid{flex-direction:column;align-items:stretch;gap:11px}
+          .lhc-loan-title{font-size:2rem}
+          .lhc-amount{font-size:1.08rem}
+          .lhc-actions{width:100%}
+          .lhc-action-row .lhc-apply{width:100%;min-width:0;padding:7px 10px}
+        }
+        @media(max-width:639px){
+          .lhc-wrap{margin-top:12px}
+          .lhc-ring{border-radius:15px}
+          .lhc-card{padding:11px 12px;border-radius:13.5px}
+          .lhc-grid{gap:10px}
+          .lhc-top{gap:4px 8px}
+          .lhc-tag{padding:3px 8px;font-size:9.5px;letter-spacing:.08em;gap:5px}
+          .lhc-dot{width:5.5px;height:5.5px}
+          .lhc-from{font-size:11.5px}
+          .lhc-loan-title{font-size:1.9rem}
+          .lhc-amount{font-size:1rem;line-height:1.25}
+          .lhc-sub{font-size:11px}
+          .lhc-actions{gap:7px}
+          .lhc-btn{min-height:36px;padding:6px 8px;gap:4px;font-size:11.5px}
+          .lhc-btn svg{width:13px;height:13px}
+        }
+        @media(max-width:359px){
+          .lhc-loan-title{font-size:1.75rem}
+          .lhc-amount{font-size:.92rem}
+        }
+        @media(prefers-reduced-motion:reduce){.lhc-ring,.lhc-tag,.lhc-dot,.lhc-amount,.lhc-apply,.lhc-link-card{animation:none!important}}
+        `}</style>
+        <div className="lhc-ring">
+          <div className="lhc-card">
+            <div aria-hidden="true" className="lhc-glow" />
+            <div className="lhc-grid">
             <div className="lhc-text">
               <div className="lhc-top">
                 <span className="lhc-tag">
                   <span aria-hidden="true" className="lhc-dot" />
                   Our Primary Business
                 </span>
-                <span className="lhc-from">Loans from</span>
               </div>
+              <h2 className="lhc-loan-title">Loans</h2>
               <p className="lhc-amount">
+                <span className="lhc-amount-label">From</span>
                 <span className="lhc-nowrap">
-                  <span className="lhc-inr" aria-label="Rupees">
-                    &#8377;
+                  <span className="lhc-amount-value">
+                    <span className="lhc-inr" aria-label="Rupees">
+                      &#8377;
+                    </span>
+                    5,000
                   </span>
-                  5,000
                 </span>{" "}
-                <span className="lhc-to">to</span>{" "}
+                <span className="lhc-to">to</span>
                 <span className="lhc-nowrap">
-                  <span className="lhc-inr" aria-label="Rupees">
-                    &#8377;
+                  <span className="lhc-amount-value">
+                    <span className="lhc-inr" aria-label="Rupees">
+                      &#8377;
+                    </span>
+                    5,000 Crore
                   </span>
-                  5,000 Crore
                 </span>
               </p>
               {/* <p className="lhc-sub">
@@ -1272,6 +1370,7 @@ function LoansHeroCard({ onExploreEcosystem }: LoansHeroCardProps) {
               </p> */}
             </div>
             <div className="lhc-actions">
+              <div className="lhc-action-row">
               <a
                 href={LOAN_APPLY_URL}
                 target="_blank"
@@ -1283,18 +1382,45 @@ function LoansHeroCard({ onExploreEcosystem }: LoansHeroCardProps) {
               </a>
               <button
                 type="button"
-                onClick={onExploreEcosystem}
-                aria-haspopup="dialog"
-                aria-label="Explore the OXY Global Ecosystem"
-                className="lhc-btn lhc-eco"
+                onClick={() => setEcosystemLinkOpen((open) => !open)}
+                aria-label="Show the OXY ecosystem link"
+                aria-expanded={ecosystemLinkOpen}
+                aria-controls="lhc-ecosystem-link"
+                className="lhc-btn lhc-info"
               >
-                Explore Ecosystem <ArrowUpRight />
+                <span aria-hidden="true">i</span>
               </button>
+              </div>
+              {ecosystemLinkOpen && (
+                <div id="lhc-ecosystem-link" className="lhc-link-card">
+                  <span>Complete OXY Ecosystem</span>
+                  <a
+                    href="#oxy-ecosystem"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setEcosystemLinkOpen(false);
+                      setEcosystemOpen(true);
+                    }}
+                    aria-label="Open the OXY Global Ecosystem presentation"
+                  >
+                    <span className="lhc-link-copy">
+                      <strong>Explore the OXY ecosystem</strong>
+                      <small>oxyjourneys.com</small>
+                    </span>
+                    <span className="lhc-link-action">Open</span>
+                  </a>
+                </div>
+              )}
+            </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+      <EcosystemModal
+        isOpen={ecosystemOpen}
+        onClose={() => setEcosystemOpen(false)}
+      />
+    </>
   );
 }
 /* =========================================================
@@ -1677,9 +1803,7 @@ export default function CEOLandingPage({
                 Jobs, Skills, Study Abroad, Gold &amp; Silver, AI, Funding, Real
                 Estate and Loans for Education, Marriage &amp; Home.
               </p>
-              <LoansHeroCard
-                onExploreEcosystem={() => setEcosystemOpen(true)}
-              />
+              <LoansHeroCard />
               {/* Walk-in Interview Hero Banner (borderless) */}
               <div className="hero-opportunity-placement mt-6 max-w-[752px] sm:mt-7 lg:mt-5">
                 <OpportunityCards />
