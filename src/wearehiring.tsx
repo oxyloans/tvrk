@@ -22,7 +22,7 @@ const TOLL_FREE_TEL = `tel:${TOLL_FREE_NUMBER}`;
 const URL = {
   site: "https://tvradhakrishna.com",
   askoxy: "https://www.askoxy.ai/",
-  jobs: "https://www.askoxy.ai/main/askoxyjobs/cad94b21-9f6d-4dc1-9283-02505af3f132",
+  jobs: "https://www.askoxy.ai/main/askoxyjobs",
   zoom: "https://us06web.zoom.us/j/83426047733?pwd=BKaIwjmah7iidb2s9F1bPK8uv9tMDg.1",
   radhai: "https://www.askoxy.ai/RADHAI",
   lender: "https://www.user.oxyloans.com/register?ref=LR55026",
@@ -166,7 +166,7 @@ export default function HiringPage() {
             `}</style>
             <div id="hiring-banner-frame">
               <img
-                src={walkinNov}
+                src="https://i.ibb.co/v54VP5x/walkin-nov-DDk533l3.png"
                 alt="Hiring Social Media Executive (Fresher) — walk-in November 28, D Side, Miyapur Metro, 10 AM to 6 PM"
                 width={841}
                 height={209}

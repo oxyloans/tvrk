@@ -239,15 +239,33 @@ const OPPORTUNITY_CARDS = [
     href: "/hisff-2027",
     external: false,
   },
-  {
-    name: "CEO Factory",
-    image: ceoFactory640,
-    srcSet: `${ceoFactory480} 480w, ${ceoFactory640} 639w`,
-    width: 639,
-    height: 302,
-    href: "https://www.askoxy.ai/partner",
-    external: true,
-  },
+   {
+  name: "We Are Hiring",
+  image: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png",
+  srcSet: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png 480w, https://i.ibb.co/Kz6MVs8G/hiring1-1.png 639w",
+  width: 639,
+  height: 302,
+  href: "https://www.askoxy.ai/main/askoxyjobs",
+  external: true,
+},
+{
+  name: "Buy 5 Grams. Win 5 Grams",
+  image: "https://i.ibb.co/vvqWvRK5/gold1.png",
+  srcSet: "https://i.ibb.co/vvqWvRK5/gold1.png 480w, https://i.ibb.co/vvqWvRK5/gold1.png 639w",
+  width: 639,
+  height: 302,
+  href: "https://www.oxygold.ai/",
+  external: true,
+},
+//   {
+//   name: "We Are Hiring",
+//   image: "https://i.ibb.co/svZLD3W0/hiring1.png",
+//   srcSet: "https://i.ibb.co/svZLD3W0/hiring1.png 480w, https://i.ibb.co/svZLD3W0/hiring1.png 639w",
+//   width: 639,
+//   height: 302,
+//   href: "https://www.askoxy.ai/main/askoxyjobs",
+//   external: true,
+// }
 ];
 /* =========================================================
    VISIT PLATFORMS
