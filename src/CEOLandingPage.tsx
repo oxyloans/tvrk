@@ -250,8 +250,8 @@ const OPPORTUNITY_CARDS = [
 },
 {
   name: "Buy 5 Grams. Win 5 Grams",
-  image: "https://i.ibb.co/vvqWvRK5/gold1.png",
-  srcSet: "https://i.ibb.co/vvqWvRK5/gold1.png 480w, https://i.ibb.co/vvqWvRK5/gold1.png 639w",
+  image: "https://i.ibb.co/MybV74Gz/gold1-1.png",
+  srcSet: "https://i.ibb.co/MybV74Gz/gold1-1.png 480w, https://i.ibb.co/MybV74Gz/gold1-1.png 639w",
   width: 639,
   height: 302,
   href: "https://www.oxygold.ai/",
