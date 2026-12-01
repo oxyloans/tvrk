@@ -1,7 +1,6 @@
-import "./App.css";
 import { Component, lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-const CEOLandingPage = lazy(() => import("./CEOLandingPage"));
+import CEOLandingPage from "./CEOLandingPage";
 const OxyFoundationPage = lazy(() => import("./OxyFoundationPage"));
 const BridgitalNationPage = lazy(() => import("./BridgitalNationPage"));
 const CertificatesPage = lazy(() => import("./CertificatesPage"));

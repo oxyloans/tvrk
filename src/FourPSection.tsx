@@ -1,4 +1,8 @@
 import React, { useState } from "react";
+import fourPPeopleImg from "./assets/opt/4p-people.webp";
+import fourPPlatformsImg from "./assets/opt/4p-platforms.webp";
+import fourPProductsImg from "./assets/opt/4p-products.webp";
+import fourPCapitalImg from "./assets/opt/4p-capital.webp";
 
 type TabKey = "people" | "platforms" | "products" | "capital";
 
@@ -7,6 +11,8 @@ type FourPData = {
   eyebrow: string;
   description: string;
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   imageAlt: string;
   items: {
     title: string;
@@ -29,7 +35,9 @@ const FOUR_P_DATA: Record<TabKey, FourPData> = {
     eyebrow: "Talent & Workforce",
     description:
       "Access to a technology-enabled, domain-ready workforce capable of delivering innovation at scale.",
-    image: "https://i.ibb.co/Y76yBCp0/people.png",
+    image: fourPPeopleImg,
+    imageWidth: 560,
+    imageHeight: 530,
     imageAlt: "People strategic partnership model",
     items: [
       {
@@ -55,7 +63,9 @@ const FOUR_P_DATA: Record<TabKey, FourPData> = {
     eyebrow: "Digital Ecosystems",
     description:
       "Building and scaling technology platforms that power connected digital ecosystems.",
-    image: "https://i.ibb.co/3YR05Y0v/platforms.png",
+    image: fourPPlatformsImg,
+    imageWidth: 560,
+    imageHeight: 369,
     imageAlt: "Platforms strategic partnership model",
     items: [
       {
@@ -81,7 +91,9 @@ const FOUR_P_DATA: Record<TabKey, FourPData> = {
     eyebrow: "Innovation & GTM",
     description:
       "Driving technology-led product innovation and turning strong ideas into market-ready solutions.",
-    image: "https://i.ibb.co/wvHpG0L/products.png",
+    image: fourPProductsImg,
+    imageWidth: 560,
+    imageHeight: 530,
     imageAlt: "Products strategic partnership model",
     items: [
       {
@@ -107,7 +119,9 @@ const FOUR_P_DATA: Record<TabKey, FourPData> = {
     eyebrow: "Funding & Scale",
     description:
       "Connecting ideas, entrepreneurs, and platforms with suitable funding ecosystems for responsible scale.",
-    image: "https://i.ibb.co/0Vn1VJ5L/capital.png",
+    image: fourPCapitalImg,
+    imageWidth: 560,
+    imageHeight: 369,
     imageAlt: "Capital strategic partnership model",
     items: [
       {
@@ -245,7 +259,7 @@ export default function FourPSection() {
     <section
       id="4p-models"
       aria-labelledby="four-p-heading"
-      className="scroll-mt-24 bg-transparent py-9 sm:py-11 lg:py-14 xl:py-16"
+      className="perf-section scroll-mt-24 bg-transparent py-9 sm:py-11 lg:py-14 xl:py-16"
     >
       <div className="mx-auto w-full max-w-[1580px] px-4 sm:px-6 lg:px-10 xl:px-14">
         {/* Heading */}
@@ -343,8 +357,8 @@ export default function FourPSection() {
                 key={active.image}
                 src={active.image}
                 alt={active.imageAlt}
-                width={720}
-                height={500}
+                width={active.imageWidth}
+                height={active.imageHeight}
                 loading="lazy"
                 decoding="async"
                 className="h-auto max-h-[500px] w-full object-contain"

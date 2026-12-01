@@ -12,7 +12,8 @@ import {
   Users,
 } from "lucide-react";
 import InitiativeHeader from "./InitiativeHeader";
-import festivalImage from "./assets/film_fesv.webp";
+import festivalImage540 from "./assets/opt/film-fesv-540.webp";
+import festivalImage960 from "./assets/opt/film-fesv-960.webp";
 
 const SUBMISSION_URL = "https://filmfreeway.com/HISFF2026";
 
@@ -119,10 +120,16 @@ export default function HISFF2027Page() {
                 <div className="absolute -inset-5 rotate-3 rounded-[28px] border border-[#ffd29a]/15 bg-[#ffd29a]/5" />
                 <div className="relative overflow-hidden rounded-[24px] border border-white/12 bg-[#15122b] p-2 shadow-[0_30px_90px_rgba(0,0,0,.45)]">
                   <img
-                    src={festivalImage}
+                    src={festivalImage540}
+                    srcSet={`${festivalImage540} 540w, ${festivalImage960} 960w`}
+                    sizes="(max-width: 639px) calc(100vw - 40px), 514px"
                     alt="Hyderabad International Short Film Festival 2027 poster"
+                    width={540}
+                    height={540}
                     className="hisff-poster w-full rounded-[18px]"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 </div>
               </div>
