@@ -22,7 +22,7 @@ const TOLL_FREE_TEL = `tel:${TOLL_FREE_NUMBER}`;
 const URL = {
   site: "https://tvradhakrishna.com",
   askoxy: "https://www.askoxy.ai/",
-  jobs: "https://www.askoxy.ai/main/askoxyjobs/cad94b21-9f6d-4dc1-9283-02505af3f132",
+  jobs: "https://www.askoxy.ai/main/askoxyjobs",
   zoom: "https://us06web.zoom.us/j/83426047733?pwd=BKaIwjmah7iidb2s9F1bPK8uv9tMDg.1",
   radhai: "https://www.askoxy.ai/RADHAI",
   lender: "https://www.user.oxyloans.com/register?ref=LR55026",
@@ -166,8 +166,10 @@ export default function HiringPage() {
             `}</style>
             <div id="hiring-banner-frame">
               <img
-                src={walkinNov}
+                src="https://i.ibb.co/v54VP5x/walkin-nov-DDk533l3.png"
                 alt="Hiring Social Media Executive (Fresher) — walk-in November 28, D Side, Miyapur Metro, 10 AM to 6 PM"
+                width={841}
+                height={209}
                 fetchPriority="high"
                 decoding="async"
               />
@@ -258,7 +260,7 @@ export default function HiringPage() {
               {/* TOLL FREE DIRECT CARD */}
               <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-violet-100 bg-gradient-to-r from-[#faf8ff] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(49,27,95,.055)] transition-all hover:border-violet-200 hover:shadow-[0_8px_22px_rgba(49,27,95,.10)]">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-sm">
-                  <PhoneCall size={20} className="animate-pulse" />
+                  <PhoneCall size={20} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-bold uppercase tracking-[.1em] text-violet-700">

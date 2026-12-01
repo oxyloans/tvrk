@@ -1,0 +1,21 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Radhakrishna Thatavarti (TVRK)",
+    "identifier": "did:web:tvradhakrishna.com",
+    "documentationUrl": "https://tvradhakrishna.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:tvradhakrishna.com:docs:llms",
+      "displayName": "TVRK and OXY Ecosystem Documentation",
+      "type": "text/markdown",
+      "url": "https://tvradhakrishna.com/llms.txt",
+      "description": "Machine-readable guide to Radhakrishna Thatavarti's pages, OxyLoans, ASKOXY.AI ecosystem, and contact resources.",
+      "representativeQueries": [
+        "Overview of Radhakrishna Thatavarti and the OXY ecosystem",
+        "Links to OxyLoans, ASKOXY.AI, and OXY Foundation"
+      ]
+    }
+  ]
+}

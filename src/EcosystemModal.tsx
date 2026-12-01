@@ -1,8 +1,7 @@
 import React, { useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ExternalLink, Layers, Sparkles } from "lucide-react";
-import ecosystemImg from "./assets/ecosystem.png";
+import ecosystemImg from "./assets/opt/ecosystem.webp";
 
 interface EcosystemModalProps {
   isOpen: boolean;
@@ -38,37 +37,27 @@ export default function EcosystemModal({ isOpen, onClose }: EcosystemModalProps)
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  if (typeof document === "undefined") return null;
+  if (typeof document === "undefined" || !isOpen) return null;
 
   return createPortal(
-    <AnimatePresence>
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ecosystem-modal-title"
-          className="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-4"
-        >
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs cursor-pointer"
-            aria-hidden="true"
-          />
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ecosystem-modal-title"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-4"
+    >
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs cursor-pointer"
+        aria-hidden="true"
+      />
 
-          {/* Modal Container - Clean White Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ type: "spring", damping: 28, stiffness: 340 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex flex-col w-fit max-w-[95vw] max-h-[92vh] rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-hidden"
-          >
+      {/* Modal Container - Clean White Card */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex flex-col w-fit max-w-[95vw] max-h-[92vh] rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-hidden"
+      >
             {/* Header */}
             <div className="relative z-10 flex items-center justify-between gap-3 border-b border-slate-100 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3.5 shrink-0">
               {/* Branding */}
@@ -95,7 +84,7 @@ export default function EcosystemModal({ isOpen, onClose }: EcosystemModalProps)
                 {/* Download */}
                 <a
                   href={ecosystemImg}
-                  download="Oxy-Global-Ecosystem.png"
+                  download="Oxy-Global-Ecosystem.webp"
                   title="Download image"
                   aria-label="Download image"
                   className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition"
@@ -134,6 +123,9 @@ export default function EcosystemModal({ isOpen, onClose }: EcosystemModalProps)
                 <img
                   src={ecosystemImg}
                   alt="Oxy Global Ecosystem Architecture Blueprint"
+                  width={984}
+                  height={1600}
+                  decoding="async"
                   className="block w-auto h-auto max-h-[calc(88vh-65px)] max-w-[calc(94vw-24px)] object-contain rounded-xl select-none"
                   style={{
                     imageRendering: "auto",
@@ -147,10 +139,8 @@ export default function EcosystemModal({ isOpen, onClose }: EcosystemModalProps)
                 </div>
               </div>
             </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>,
+      </div>
+    </div>,
     document.body
   );
 }

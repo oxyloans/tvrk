@@ -7,11 +7,19 @@ import {
   Globe, Sparkles, Building2, Coins, Cpu, Shield, Apple, Smartphone, type LucideIcon,
 } from "lucide-react";
 import InitiativeHeader from "./InitiativeHeader";
+import oxyloansLogo from "./assets/opt/l2-oxyloans.webp";
+import askoxyLogo from "./assets/opt/askoxy.webp";
+import oxybricksLogo from "./assets/opt/l3-oxybricks.webp";
+import oxyglobalLogo from "./assets/opt/l1-oxyglobal.webp";
+import oxyjourneysLogo from "./assets/opt/jun-logo.webp";
+import oxygoldLogo from "./assets/opt/oxygold.webp";
+import oxychainLogo from "./assets/opt/l5-oxychain.webp";
+import oxyfinservLogo from "./assets/opt/oxyfinserv.webp";
 
 const TOLL_FREE_NUMBER = "04041897778";
 const TOLL_FREE_DISPLAY = "040 4189 7778";
 const TOLL_FREE_TEL = `tel:${TOLL_FREE_NUMBER}`;
-const OXYLOANS_LOGO = "https://i.ibb.co/B5xsVChY/l2.png";
+const OXYLOANS_LOGO = oxyloansLogo;
 
 const URL = {
   site: "https://tvradhakrishna.com",
@@ -62,7 +70,7 @@ const platforms: Platform[] = [
   {
     name: "ASKOXY.AI",
     href: "https://www.askoxy.ai/",
-    logo: "https://www.askoxy.ai/static/media/askoxylogonew.c34f3429a1c63f5f261b.png",
+    logo: askoxyLogo,
     tagline: "An AI-powered assistant and career/ATS scoring portal",
     androidUrl: "https://play.google.com/store/apps/details?id=com.oxyrice.oxyrice_customer",
     iosUrl: "https://apps.apple.com/in/app/askoxy-ai-ai-z-marketplace/id6738732000",
@@ -71,7 +79,7 @@ const platforms: Platform[] = [
   {
     name: "OXYBRICKS.WORLD",
     href: "https://oxybricks.world/",
-    logo: "https://i.ibb.co/k2snG0YW/l3.png",
+    logo: oxybricksLogo,
     tagline: "A fractional real estate and property technology platform focused on democratized real estate investments",
     androidUrl: "https://play.google.com/store/apps/details?id=com.oxybricks.world",
     iosUrl: "https://apps.apple.com/in/app/oxybricks-world/id6526489604",
@@ -80,19 +88,19 @@ const platforms: Platform[] = [
   {
     name: "OXYGLOBAL.TECH",
     href: "https://www.oxyglobal.tech/",
-    logo: "https://i.ibb.co/s4CW2mg/l1.png",
+    logo: oxyglobalLogo,
     tagline: "Scaling global innovation by uniting people, platforms, products, and capital",
   },
   {
     name: "OXY JOURNEYS",
     href: "https://www.oxyjourneys.com/",
-    logo: "https://i.ibb.co/XxJJRXx5/jun-logo.png",
+    logo: oxyjourneysLogo,
     tagline: "Mapping your path across life, career, and global destinations.",
   },
   {
     name: "OXYGOLD.AI",
     href: "https://www.oxygold.ai/",
-    logo: "https://i.ibb.co/gb9bNnTZ/oxygoldlogo-bk.png",
+    logo: oxygoldLogo,
     tagline: "Pure Gold. Fine Silver. Real Trust",
     androidUrl: "https://play.google.com/store/apps/details?id=com.oxygold.ai",
     iosStatus: "under_process",
@@ -100,13 +108,13 @@ const platforms: Platform[] = [
   {
     name: "OXYCHAIN",
     href: "http://bmv.money:2750/",
-    logo: "https://i.ibb.co/B2NcQ7Nj/l5.png",
+    logo: oxychainLogo,
     tagline: "A high-throughput distributed consensus blockchain solutions provider",
   },
   {
     name: "OXYFINSERV",
     href: "https://www.oxyfinserv.com/",
-    logo: "https://i.ibb.co/Swx6RWXM/oxyfinservlogo-Cpr9-A3-NT.png",
+    logo: oxyfinservLogo,
     tagline: "Strategic Financial Solutions & Advisory",
   },
   {
@@ -244,7 +252,7 @@ function FloatingTollFreeHelpline() {
         aria-label={`Call Toll Free Helpline ${TOLL_FREE_DISPLAY}`}
       >
         <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
-          <PhoneCall size={18} className="animate-pulse" />
+          <PhoneCall size={18} />
           <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-violet-300 ring-2 ring-violet-700" />
         </span>
         <span className="flex flex-col text-left">
@@ -306,7 +314,7 @@ export default function OxyLinksPage() {
                 <div className="flex shrink-0 items-center justify-between gap-3.5 rounded-2xl border border-violet-200/80 bg-gradient-to-r from-violet-50/70 via-white to-[#faf8ff] p-3.5 shadow-[0_4px_16px_rgba(76,29,149,.06)] sm:p-4 lg:min-w-[340px]">
                   <div className="flex items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_4px_12px_rgba(76,29,149,.25)]">
-                      <PhoneCall size={20} className="animate-pulse" />
+                      <PhoneCall size={20} />
                       <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-violet-300 ring-2 ring-white" />
                     </span>
                     <div>
@@ -341,7 +349,7 @@ export default function OxyLinksPage() {
                   onClick={scrollToEcosystem}
                   className="border-violet-600 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md font-bold hover:from-violet-700 hover:to-indigo-700 active:scale-95"
                 >
-                  <Globe size={17} className="shrink-0 animate-pulse text-violet-100" /> Explore Our Platforms
+                  <Globe size={17} className="shrink-0 text-violet-100" /> Explore Our Platforms
                 </ActionLink>
                 <ActionLink href={URL.radhai} secondary>
                   <Bot size={17} className="shrink-0 text-violet-600" /> Talk to RadhAI
@@ -440,7 +448,7 @@ export default function OxyLinksPage() {
               {/* TOLL FREE DIRECT CARD */}
               <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-violet-100 bg-gradient-to-r from-[#faf8ff] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(49,27,95,.055)] transition-all hover:border-violet-200 hover:shadow-[0_8px_22px_rgba(49,27,95,.10)]">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-sm">
-                  <PhoneCall size={20} className="animate-pulse" />
+                  <PhoneCall size={20} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-bold uppercase tracking-[.1em] text-violet-700">Toll Free Helpline</p>
