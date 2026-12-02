@@ -36,6 +36,7 @@ import tvrk1280 from "./assets/opt/tvrk-1280.webp";
 import tvrk1920 from "./assets/opt/tvrk-1920.webp";
 
 const EcosystemModal = React.lazy(() => import("./EcosystemModal"));
+const LenderInvestorModal = React.lazy(() => import("./LenderInvestorModal"));
 const FourPSection = React.lazy(() => import("./FourPSection"));
 
 const WALKIN_MAP_URL = "https://maps.app.goo.gl/isLGUCdN63q7vG3p7?g_st=iw";
@@ -221,8 +222,14 @@ const footerEcosystemLinks = [
   { label: "OXYJOURNEYS", href: "https://www.oxyjourneys.com/" },
   { label: "BUY GOLD & SILVER", href: "https://www.oxygold.ai/" },
   { label: "LENDER", href: "https://www.user.oxyloans.com/register" },
-  { label: "BORROWER", href: "https://www.user.oxyloans.com/borrower_register" },
-  { label: "OXYBRICKS", href: "https://www.oxybricks.world/interact/register/" },
+  {
+    label: "BORROWER",
+    href: "https://www.user.oxyloans.com/borrower_register",
+  },
+  {
+    label: "OXYBRICKS",
+    href: "https://www.oxybricks.world/interact/register/",
+  },
   { label: "STUDY ABROAD", href: "https://www.askoxy.ai/studyabroad" },
   { label: "BHARATH AI STORE", href: "https://www.askoxy.ai/bharath-aistore" },
   { label: "OXYGLOBAL.TECH", href: "https://www.oxyglobal.tech/" },
@@ -243,33 +250,35 @@ const OPPORTUNITY_CARDS = [
     href: "/hisff-2027",
     external: false,
   },
-   {
-  name: "We Are Hiring",
-  image: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png",
-  srcSet: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png 480w, https://i.ibb.co/Kz6MVs8G/hiring1-1.png 639w",
-  width: 639,
-  height: 302,
-  href: "https://www.askoxy.ai/main/askoxyjobs",
-  external: true,
-},
-{
-  name: "Buy 5 Grams. Win 5 Grams",
-  image: "https://i.ibb.co/MybV74Gz/gold1-1.png",
-  srcSet: "https://i.ibb.co/MybV74Gz/gold1-1.png 480w, https://i.ibb.co/MybV74Gz/gold1-1.png 639w",
-  width: 639,
-  height: 302,
-  href: "https://www.oxygold.ai/",
-  external: true,
-},
-//   {
-//   name: "We Are Hiring",
-//   image: "https://i.ibb.co/svZLD3W0/hiring1.png",
-//   srcSet: "https://i.ibb.co/svZLD3W0/hiring1.png 480w, https://i.ibb.co/svZLD3W0/hiring1.png 639w",
-//   width: 639,
-//   height: 302,
-//   href: "https://www.askoxy.ai/main/askoxyjobs",
-//   external: true,
-// }
+  {
+    name: "We Are Hiring",
+    image: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png",
+    srcSet:
+      "https://i.ibb.co/Kz6MVs8G/hiring1-1.png 480w, https://i.ibb.co/Kz6MVs8G/hiring1-1.png 639w",
+    width: 639,
+    height: 302,
+    href: "https://www.askoxy.ai/main/askoxyjobs",
+    external: true,
+  },
+  {
+    name: "Buy 5 Grams. Win 5 Grams",
+    image: "https://i.ibb.co/MybV74Gz/gold1-1.png",
+    srcSet:
+      "https://i.ibb.co/MybV74Gz/gold1-1.png 480w, https://i.ibb.co/MybV74Gz/gold1-1.png 639w",
+    width: 639,
+    height: 302,
+    href: "https://www.oxygold.ai/",
+    external: true,
+  },
+  //   {
+  //   name: "We Are Hiring",
+  //   image: "https://i.ibb.co/svZLD3W0/hiring1.png",
+  //   srcSet: "https://i.ibb.co/svZLD3W0/hiring1.png 480w, https://i.ibb.co/svZLD3W0/hiring1.png 639w",
+  //   width: 639,
+  //   height: 302,
+  //   href: "https://www.askoxy.ai/main/askoxyjobs",
+  //   external: true,
+  // }
 ];
 /* =========================================================
    VISIT PLATFORMS
@@ -569,16 +578,37 @@ function External({
     </a>
   );
 }
-function ZoomIcon({ className = "h-4 w-4", style }: { className?: string; style?: React.CSSProperties }) {
+function ZoomIcon({
+  className = "h-4 w-4",
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className} style={style}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+      style={style}
+    >
       <path d="M4.585 6.453A2.46 2.46 0 0 0 2 8.912v6.176a2.46 2.46 0 0 0 2.585 2.459h8.79a2.46 2.46 0 0 0 2.585-2.459V8.912a2.46 2.46 0 0 0-2.585-2.459h-8.79Zm13.2 2.48 3.164-2.164A.72.72 0 0 1 22 7.363v9.274a.72.72 0 0 1-1.051.594l-3.164-2.164V8.933Z" />
     </svg>
   );
 }
 function PhoneCallIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
       <path d="M14.05 2a9 9 0 0 1 8 7.94" />
       <path d="M14.05 6A5 5 0 0 1 18 10" />
@@ -587,7 +617,16 @@ function PhoneCallIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 function HeadsetIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
       <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
       <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
     </svg>
@@ -595,7 +634,16 @@ function HeadsetIcon({ className = "h-5 w-5" }: { className?: string }) {
 }
 function CloseIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
     </svg>
@@ -603,7 +651,16 @@ function CloseIcon({ className = "h-5 w-5" }: { className?: string }) {
 }
 function ArrowUpIcon({ className = "h-3 w-3" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
       <path d="m5 12 7-7 7 7" />
       <path d="M12 19V5" />
     </svg>
@@ -1238,17 +1295,12 @@ function OpportunityCards() {
     </div>
   );
 }
-/* =========================================================
-   PRIMARY BUSINESS — LOANS HIGHLIGHT
-   All colours and layout use plain CSS below (not Tailwind classes),
-   so the card looks the same in every build.
-========================================================= */
+
 const LOAN_APPLY_URL =
   "https://www.oxyjourneys.com/br-loan-application?utm=TvRadhakrishna";
-  
-// type LoansHeroCardProps = {
-//   onExploreEcosystem: () => void;
-// };
+
+/* Hero business blocks: plain text columns, no box or border. */
+const HERO_CARD_CLASS = "relative flex h-full min-w-0 flex-col text-white";
 
 function LoansHeroCard() {
   const [ecosystemOpen, setEcosystemOpen] = useState(false);
@@ -1262,112 +1314,320 @@ function LoansHeroCard() {
         @keyframes lhc-pulse{0%{box-shadow:0 0 0 0 rgba(168,240,210,.5)}70%{box-shadow:0 0 0 9px rgba(168,240,210,0)}100%{box-shadow:0 0 0 0 rgba(168,240,210,0)}}
       `}</style>
 
-      <div className="mt-3 w-full max-w-[752px] sm:mt-3.5 md:w-fit lg:w-full xl:w-fit">
-        {/* Animated gradient ring */}
-        <div className="relative rounded-[15px] bg-[linear-gradient(120deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_300%] p-[1.5px] animate-[lhc-move_9s_ease-in-out_infinite] motion-reduce:animate-none sm:rounded-2xl">
-          {/* Card */}
-          <div className="relative overflow-hidden rounded-[13.5px] bg-[#2a1f7a] px-3 py-[11px] text-white sm:rounded-[14.5px] sm:px-3.5 sm:py-3 md:px-[15px] xl:px-4">
-            {/* Glow */}
-            <div
+      <div className={HERO_CARD_CLASS}>
+
+        <div className="relative flex flex-1 flex-col">
+          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_100%] px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lhc-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3.5px] sm:text-[10px] sm:tracking-[.09em]">
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-12 -top-12 h-[136px] w-[136px] rounded-full bg-[rgba(168,240,210,.14)] blur-[34px]"
+              className="h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
             />
+            Our Primary Business
+          </span>
 
-            <div className="relative flex flex-col items-stretch gap-2.5 sm:gap-[11px] md:flex-row md:items-center md:gap-6 lg:flex-col lg:items-stretch lg:gap-[11px] xl:flex-row xl:items-center xl:gap-7">
-              {/* Text */}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="inline-flex items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_100%] px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lhc-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3.5px] sm:text-[10px] sm:tracking-[.09em]">
-                    <span
-                      aria-hidden="true"
-                      className="h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
-                    />
-                    Our Primary Business
-                  </span>
-                </div>
+          <h2 className="mt-1.5 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lhc-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[2rem] xl:text-[2.2rem]">
+            Loans
+          </h2>
 
-                <h2 className="mt-1 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lhc-move_7s_ease-in-out_infinite] motion-reduce:animate-none min-[360px]:text-[1.9rem] sm:text-[2rem] xl:text-[clamp(2rem,3vw,2.5rem)]">
-                  Loans
-                </h2>
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-base font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[1.08rem] xl:text-[1.15rem]">
+            <span className="text-[.76em] font-bold text-white/[.72]">From</span>
+            <span className="whitespace-nowrap text-[#c9b6ff]">
+              <span
+                aria-label="Rupees"
+                className="mr-[.05em] inline-block font-['Noto_Sans','Segoe_UI','Nirmala_UI',Roboto,Arial,sans-serif] font-extrabold text-[#a8f0d2]"
+              >
+                &#8377;
+              </span>
+              5,000
+            </span>{" "}
+            <span className="text-[.66em]">to</span>
+            <span className="whitespace-nowrap text-[#c9b6ff]">
+              <span
+                aria-label="Rupees"
+                className="mr-[.05em] inline-block font-['Noto_Sans','Segoe_UI','Nirmala_UI',Roboto,Arial,sans-serif] font-extrabold text-[#a8f0d2]"
+              >
+                &#8377;
+              </span>
+              5,000 Crore
+            </span>
+          </p>
 
-                <p className="mt-[5px] flex flex-wrap items-baseline gap-x-2 gap-y-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-[.92rem] font-extrabold leading-tight tracking-[-.02em] text-white/[.88] min-[360px]:text-base sm:text-[1.08rem] md:text-[clamp(.98rem,1.8vw,1.15rem)] xl:text-[clamp(1rem,1.55vw,1.25rem)]">
-                  <span className="text-[.76em] font-bold text-white/[.72]">
-                    From
-                  </span>
-                  <span className="whitespace-nowrap text-[#c9b6ff]">
-                    <span
-                      aria-label="Rupees"
-                      className="mr-[.05em] inline-block font-['Noto_Sans','Segoe_UI','Nirmala_UI',Roboto,Arial,sans-serif] font-extrabold text-[#a8f0d2]"
-                    >
-                      &#8377;
-                    </span>
-                    5,000
-                  </span>{" "}
-                  <span className="text-[.66em]">to</span>
-                  <span className="whitespace-nowrap text-[#c9b6ff]">
-                    <span
-                      aria-label="Rupees"
-                      className="mr-[.05em] inline-block font-['Noto_Sans','Segoe_UI','Nirmala_UI',Roboto,Arial,sans-serif] font-extrabold text-[#a8f0d2]"
-                    >
-                      &#8377;
-                    </span>
-                    5,000 Crore
-                  </span>
-                </p>
-              </div>
-
-              {/* Actions */}
-              <div className="flex w-full shrink-0 flex-col items-stretch gap-4 md:w-[220px] lg:w-full xl:w-[220px]">
-                {/* Elevated Apply button */}
-                <div className="relative">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-[10px] animate-[lhc-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
-                  />
-                  <a
-                    href={LOAN_APPLY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Apply now for loans from ₹5,000 to ₹5,000 Crore (opens in a new tab)"
-                    className="relative flex min-h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#a8f0d2] px-4 py-2 text-[11.5px] font-extrabold text-[#0b3d2c] no-underline shadow-[0_4px_0_#6fcfa9,0_10px_22px_rgba(8,4,30,.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_0_#6fcfa9,0_14px_26px_rgba(8,4,30,.5)] active:translate-y-[3px] active:shadow-[0_1px_0_#6fcfa9,0_4px_10px_rgba(8,4,30,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-xs [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
-                  >
-                    Apply Now <ArrowUpRight />
-                  </a>
-                </div>
-
-                <a
-  href="#oxy-ecosystem"
-  onClick={(event) => {
-    event.preventDefault();
-    setEcosystemOpen(true);
-  }}
-  aria-label="Open the OXY Global Ecosystem presentation"
-  className="mt-0.5 inline-flex items-center justify-center gap-1.5 self-center whitespace-nowrap border-0 bg-transparent p-0 text-[11px] font-semibold leading-none text-[#c9b6ff] underline decoration-[#c9b6ff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9b6ff]"
->
-  <span
-    aria-hidden="true"
-    className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-extrabold leading-none no-underline"
-  >
-    i
-  </span>
-  Explore OXY Global Ecosystem
-</a>
-              </div>
+          {/* Actions — button, with the explore link neatly under it */}
+          <div className="mt-auto flex flex-col items-start gap-3 pt-4 max-sm:items-stretch">
+            <div className="relative w-full sm:w-[230px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[10px] animate-[lhc-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+              />
+              <a
+                href={LOAN_APPLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Apply now for loans from ₹5,000 to ₹5,000 Crore (opens in a new tab)"
+                className="relative flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#a8f0d2] px-5 py-2.5 text-[13px] font-extrabold text-[#0b3d2c] no-underline shadow-[0_4px_0_#6fcfa9,0_10px_22px_rgba(8,4,30,.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_0_#6fcfa9,0_14px_26px_rgba(8,4,30,.45)] active:translate-y-[3px] active:shadow-[0_1px_0_#6fcfa9,0_4px_10px_rgba(8,4,30,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
+              >
+                Apply Now <ArrowUpRight />
+              </a>
             </div>
+
+            <a
+              href="#oxy-ecosystem"
+              onClick={(event) => {
+                event.preventDefault();
+                setEcosystemOpen(true);
+              }}
+              aria-label="Open the OXY Global Ecosystem presentation"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[12px] font-semibold leading-none text-[#c9b6ff] underline decoration-[#c9b6ff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9b6ff] max-sm:self-center"
+            >
+              <span
+                aria-hidden="true"
+                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-extrabold leading-none no-underline"
+              >
+                i
+              </span>
+              Explore OXY Global Ecosystem
+            </a>
           </div>
         </div>
       </div>
 
-      <EcosystemModal
-        isOpen={ecosystemOpen}
-        onClose={() => setEcosystemOpen(false)}
-      />
+      {ecosystemOpen && (
+        <React.Suspense fallback={null}>
+          <EcosystemModal
+            isOpen={ecosystemOpen}
+            onClose={() => setEcosystemOpen(false)}
+          />
+        </React.Suspense>
+      )}
     </>
   );
 }
-/* =========================================================
-   FLOATING SUPPORT LAUNCHER
-========================================================= */
+
+const LENDER_REGISTER_URL = "https://www.user.oxyloans.com/register";
+
+function LendersInvestorsHeroCard() {
+  const [optionsOpen, setOptionsOpen] = useState(false);
+
+  return (
+    <>
+      {/* Only keyframes here — Tailwind cannot create @keyframes from className */}
+      <style>{`
+        @keyframes lic-move{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lic-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+        @keyframes lic-pulse{0%{box-shadow:0 0 0 0 rgba(201,182,255,.55)}70%{box-shadow:0 0 0 9px rgba(201,182,255,0)}100%{box-shadow:0 0 0 0 rgba(201,182,255,0)}}
+      `}</style>
+
+      <div className={HERO_CARD_CLASS}>
+
+        <div className="relative flex flex-1 flex-col">
+          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#c9b6ff,#89e8ff,#ff9ecd,#c9b6ff)] bg-[length:300%_100%] px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(137,232,255,.35),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lic-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3.5px] sm:text-[10px] sm:tracking-[.09em]">
+            <span
+              aria-hidden="true"
+              className="h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-[#1d1550] animate-[lic-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+            />
+            Our Investment Business
+          </span>
+
+          <h2 className="mt-1.5 block whitespace-nowrap bg-[linear-gradient(100deg,#c9b6ff_0%,#ffffff_48%,#89e8ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lic-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[2rem] xl:text-[2.2rem]">
+            Lend / Invest
+          </h2>
+
+          {/* Returns */}
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-base font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[1.08rem] xl:text-[1.15rem]">
+            <span className="text-[.76em] font-bold text-white/[.72]">
+              Earn up to
+            </span>
+            <span className="whitespace-nowrap text-[#89e8ff]">
+              1.75%{" "}
+              <span className="text-[.66em] text-white/[.72]">monthly</span>
+            </span>
+            <span className="text-[.66em] text-white/40">•</span>
+            <span className="whitespace-nowrap text-[#c9b6ff]">
+              24%{" "}
+              <span className="text-[.66em] text-white/[.72]">yearly</span>
+            </span>
+          </p>
+
+          {/* Range */}
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 font-['Sora','Segoe_UI',Arial,sans-serif] text-[.8rem] font-extrabold text-white/[.72] sm:text-[.85rem]">
+            From
+            <span className="whitespace-nowrap text-white">&#8377;500</span>
+            to
+            <span className="whitespace-nowrap text-white">&#8377;500 Crore</span>
+          </p>
+
+          {/* Actions — button, with the explore link neatly under it */}
+          <div className="mt-auto flex flex-col items-start gap-3 pt-4 max-sm:items-stretch">
+            <div className="relative w-full sm:w-[230px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[10px] animate-[lic-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+              />
+              <a
+                href={LENDER_REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Start lending or investing from ₹500 to ₹500 Crore (opens in a new tab)"
+                className="relative flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#c9b6ff] px-5 py-2.5 text-[13px] font-extrabold text-[#1d1550] no-underline shadow-[0_4px_0_#9b84e8,0_10px_22px_rgba(8,4,30,.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_0_#9b84e8,0_14px_26px_rgba(8,4,30,.45)] active:translate-y-[3px] active:shadow-[0_1px_0_#9b84e8,0_4px_10px_rgba(8,4,30,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
+              >
+                Start Lend / Invest <ArrowUpRight />
+              </a>
+            </div>
+
+            <a
+              href="#lenders-investors"
+              onClick={(event) => {
+                event.preventDefault();
+                setOptionsOpen(true);
+              }}
+              aria-label="Open lender and investor types"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[12px] font-semibold leading-none text-[#a9ecff] underline decoration-[#a9ecff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a9ecff] max-sm:self-center"
+            >
+              <span
+                aria-hidden="true"
+                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-extrabold leading-none no-underline"
+              >
+                i
+              </span>
+              Explore Lenders &amp; Investors
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {optionsOpen && (
+        <React.Suspense fallback={null}>
+          <LenderInvestorModal
+            isOpen={optionsOpen}
+            onClose={() => setOptionsOpen(false)}
+          />
+        </React.Suspense>
+      )}
+    </>
+  );
+}
+
+function LoansStripCard() {
+  const [ecosystemOpen, setEcosystemOpen] = useState(false);
+
+  return (
+    <>
+      <div className="h-full rounded-[18px] bg-[linear-gradient(135deg,#91f1ce,#8ce7e8)] p-[2px] shadow-[0_10px_28px_rgba(8,4,40,.22)]">
+        <div className="relative flex h-full min-h-[176px] flex-col overflow-hidden rounded-[16px] bg-[#17105b] px-4 py-3.5 text-white">
+
+          <span className="relative inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ffb5d9,#92eadf)] px-3 py-1 text-[9px] font-black uppercase tracking-[.07em] text-[#21155f] shadow-[0_5px_16px_rgba(120,235,210,.2)]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2b1883]" />
+            Our Primary Business
+          </span>
+
+          <div className="relative mt-3 flex min-w-0 items-center gap-3">
+            <h2 className="shrink-0 font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-white 2xl:text-[2rem]">
+              Loans
+            </h2>
+            <span aria-hidden="true" className="h-12 w-px shrink-0 bg-white/65" />
+            <a
+              href={LOAN_APPLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Apply now for loans from ₹5,000 to ₹5,000 Crore (opens in a new tab)"
+              className="flex min-h-11 min-w-0 flex-1 cursor-default items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#a8f0d2] px-3 py-2 text-[14px] font-black text-[#0b3d2c] no-underline shadow-[0_4px_0_#6fcfa9] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Apply Now <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </a>
+          </div>
+
+          <p className="relative mt-2.5 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[.78rem] font-extrabold text-white/80 2xl:text-sm">
+            From <span className="text-[#c9b6ff]">₹5,000</span> to{" "}
+            <span className="text-[#c9b6ff]">₹5,000 Crore</span>
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setEcosystemOpen(true)}
+            aria-label="Open the OXY Global Ecosystem presentation"
+            style={{ cursor: "pointer" }}
+            className="relative mt-auto inline-flex items-center justify-center gap-2 self-center border-0 bg-transparent pt-1.5 text-[8px] font-semibold leading-none text-[#d7ceff] underline decoration-[#d7ceff]/70 underline-offset-[3px] transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:text-[9px]"
+          >
+            <span aria-hidden="true" className="grid h-2 w-2 shrink-0 place-items-center rounded-full border border-current font-serif text-[5px] font-black no-underline">i</span>
+            <span style={{ fontSize: "11px" }}>Explore OXY Global Ecosystem</span>
+          </button>
+        </div>
+      </div>
+
+      {ecosystemOpen && (
+        <React.Suspense fallback={null}>
+          <EcosystemModal
+            isOpen={ecosystemOpen}
+            onClose={() => setEcosystemOpen(false)}
+          />
+        </React.Suspense>
+      )}
+    </>
+  );
+}
+
+function LendersInvestorsStripCard() {
+  const [optionsOpen, setOptionsOpen] = useState(false);
+
+  return (
+    <>
+      <div className="h-full rounded-[18px] bg-[linear-gradient(135deg,#bda8ff,#8ae9dd)] p-[2px] shadow-[0_10px_28px_rgba(8,4,40,.22)]">
+        <div className="relative flex h-full min-h-[176px] flex-col overflow-hidden rounded-[16px] bg-[#17105b] px-4 py-3.5 text-white">
+
+          <span className="relative inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(100deg,#c9b6ff,#8ae9dd)] px-3 py-1 text-[9px] font-black uppercase tracking-[.065em] text-[#21155f] shadow-[0_5px_16px_rgba(189,168,255,.2)]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2b1883]" />
+            Our Investment Business
+          </span>
+
+          <div className="relative mt-3 flex min-w-0 items-center gap-3">
+            <h2 className="shrink-0 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.32rem] font-black leading-none tracking-[-.045em] text-white 2xl:text-[1.55rem]">
+              Lend / Invest
+            </h2>
+            <span aria-hidden="true" className="h-12 w-px shrink-0 bg-white/65" />
+            <a
+              href={LENDER_REGISTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Start lending or investing (opens in a new tab)"
+              className="flex min-h-11 min-w-0 flex-1 cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#bda8ff] p-0 text-[14px] font-black text-[#21155f] no-underline shadow-[0_4px_0_#8f78dc] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:text-[15px]"
+            >
+              Start Lend / Invest <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          </div>
+
+          <p className="relative mt-2.5 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[.67rem] font-black text-[#8ae9dd] 2xl:text-xs">
+            Earn up to 1.75% monthly <span className="text-white/50">•</span>{" "}
+            24% yearly
+          </p>
+          <p className="relative mt-1 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[.72rem] font-extrabold text-white/85 2xl:text-[.8rem]">
+            Start from ₹500 to ₹500 Crore
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setOptionsOpen(true)}
+            aria-label="Explore lender and investor types"
+            style={{ cursor: "pointer" }}
+            className="relative mt-auto inline-flex items-center justify-center gap-2 self-center border-0 bg-transparent pt-1.5 text-[8px] font-semibold leading-none text-[#d7ceff] underline decoration-[#d7ceff]/70 underline-offset-[3px] transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:text-[9px]"
+          >
+            <span aria-hidden="true" className="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-black no-underline">i</span>
+            <span style={{ fontSize: "11px" }}>Explore Lenders &amp; Investors</span>
+          </button>
+        </div>
+      </div>
+
+      {optionsOpen && (
+        <React.Suspense fallback={null}>
+          <LenderInvestorModal
+            isOpen={optionsOpen}
+            onClose={() => setOptionsOpen(false)}
+          />
+        </React.Suspense>
+      )}
+    </>
+  );
+}
+
 type FloatingSupportWidgetProps = {
   onWriteToUs: () => void;
 };
@@ -1736,7 +1996,7 @@ export default function CEOLandingPage({
           aria-labelledby="hero-heading"
           className="relative overflow-hidden pt-[90px] text-white sm:pt-[100px]"
         >
-          <div className="tvrk-container mx-auto grid items-center gap-6 pb-7 pt-6 sm:pb-9 sm:pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-10 lg:pb-8 lg:pt-4 xl:gap-12">
+          <div className="tvrk-container mx-auto grid items-center gap-6 pb-7 pt-6 sm:pb-9 sm:pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-10 lg:pb-8 lg:pt-4 min-[1180px]:grid-cols-[minmax(0,1.55fr)_minmax(380px,.45fr)] min-[1180px]:gap-5 xl:gap-7">
             <div className="min-w-0 self-center">
               <p className="hero-kicker text-[9px] font-extrabold uppercase tracking-[0.18em] sm:text-[11px]">
                 FinTech · BFSI · Artificial Intelligence
@@ -1755,7 +2015,14 @@ export default function CEOLandingPage({
                 Jobs, Skills, Study Abroad, Gold &amp; Silver, AI, Funding, Real
                 Estate and Loans for Education, Marriage &amp; Home.
               </p>
-              <LoansHeroCard />
+              <div className="mt-5 grid w-full max-w-[752px] items-stretch gap-7 sm:mt-6 md:max-lg:grid-cols-2 md:max-lg:gap-8 min-[1180px]:max-w-[1000px] min-[1180px]:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] min-[1180px]:gap-9">
+                <LoansHeroCard />
+                <span
+                  aria-hidden="true"
+                  className="hidden w-px self-stretch bg-gradient-to-b from-transparent via-white/25 to-transparent min-[1180px]:block"
+                />
+                <LendersInvestorsHeroCard />
+              </div>
               {/* Walk-in Interview Hero Banner (borderless) */}
               <div className="hero-opportunity-placement mt-6 max-w-[752px] sm:mt-7 lg:mt-5">
                 <OpportunityCards />
@@ -1941,10 +2208,7 @@ export default function CEOLandingPage({
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20 lg:w-28 bg-gradient-to-l from-white via-white/80 to-transparent" />
 
             <div className="logo-marquee flex items-center py-1 sm:py-2">
-              {[
-                ...brandPlatforms,
-                ...brandPlatforms,
-              ].map((item, index) => (
+              {[...brandPlatforms, ...brandPlatforms].map((item, index) => (
                 <External
                   key={`${item.name}-${index}`}
                   href={item.href}
@@ -2027,7 +2291,7 @@ export default function CEOLandingPage({
         {/* =====================================================
             INSTAGRAM
         ===================================================== */}
-       <section
+        <section
           id="instagram"
           aria-labelledby="instagram-heading"
           className="scroll-mt-24 py-8 sm:py-12 lg:py-14"
@@ -2059,7 +2323,11 @@ export default function CEOLandingPage({
               @media(prefers-reduced-motion:reduce){#instagram .ig-heading{animation:none!important}#instagram.ig-motion-enabled .ig-open-visual img,#instagram.ig-motion-enabled .ig-copy>*{opacity:1!important;transform:none!important;transition:none!important}#instagram .ig-open-visual:hover img{transform:none!important}}
             `}</style>
             <div className="ig-open-layout">
-              <External href={INSTAGRAM_URL} ariaLabel="Open @tvradhakrishna on Instagram" className="ig-open-visual group">
+              <External
+                href={INSTAGRAM_URL}
+                ariaLabel="Open @tvradhakrishna on Instagram"
+                className="ig-open-visual group"
+              >
                 <img
                   src={INSTAGRAM_CARD_IMAGE}
                   alt="@tvradhakrishna Instagram profile illustration"
@@ -2074,15 +2342,26 @@ export default function CEOLandingPage({
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(145deg,#833ab4,#e1306c,#f77737)] text-white">
                     <SocialIcon name="Instagram" className="h-4 w-4" />
                   </span>
-                  <p className="ig-kicker text-[10px] font-extrabold uppercase tracking-[.12em] sm:text-xs">Instagram · @tvradhakrishna</p>
+                  <p className="ig-kicker text-[10px] font-extrabold uppercase tracking-[.12em] sm:text-xs">
+                    Instagram · @tvradhakrishna
+                  </p>
                 </div>
-                <h2 id="instagram-heading" className="ig-heading font-display mt-4 max-w-xl text-[clamp(1.85rem,3.3vw,3.05rem)] font-extrabold leading-[1.12] tracking-[-.045em]">
+                <h2
+                  id="instagram-heading"
+                  className="ig-heading font-display mt-4 max-w-xl text-[clamp(1.85rem,3.3vw,3.05rem)] font-extrabold leading-[1.12] tracking-[-.045em]"
+                >
                   Connect. Discover. Stay inspired.
                 </h2>
                 <p className="ig-description mt-4 max-w-xl text-sm font-medium leading-7 sm:text-[15px]">
-                  Explore practical ideas across AI, financial services, technology, and entrepreneurial journeys. Follow <strong>@tvradhakrishna</strong> on Instagram.
+                  Explore practical ideas across AI, financial services,
+                  technology, and entrepreneurial journeys. Follow{" "}
+                  <strong>@tvradhakrishna</strong> on Instagram.
                 </p>
-                <External href={INSTAGRAM_URL} className="insta-follow-cta mt-6 inline-flex min-h-[50px] w-fit max-w-full items-center justify-center gap-3 rounded-xl px-6 py-3 text-sm font-extrabold text-white sm:text-[15px]" ariaLabel="Follow @tvradhakrishna on Instagram">
+                <External
+                  href={INSTAGRAM_URL}
+                  className="insta-follow-cta mt-6 inline-flex min-h-[50px] w-fit max-w-full items-center justify-center gap-3 rounded-xl px-6 py-3 text-sm font-extrabold text-white sm:text-[15px]"
+                  ariaLabel="Follow @tvradhakrishna on Instagram"
+                >
                   <SocialIcon name="Instagram" className="h-5 w-5" />
                   Follow on Instagram
                   <ArrowUpRight className="h-4 w-4" />
