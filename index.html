@@ -22,28 +22,34 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://i.ytimg.com" />
 
-    <!-- Non-blocking Google Fonts (Manrope, Sora, Barlow Condensed) -->
+    <!-- Non-blocking Google Fonts (Manrope & Sora critical; Barlow Condensed deferred) -->
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
       />
     </noscript>
 
     <title>Radhakrishna T | CEO & Co-Founder</title>
 
-    <!-- Google Analytics (deferred past initial paint so critical assets load first) -->
+    <!-- Google Analytics (deferred past TTI / until user interaction) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -53,23 +59,27 @@
       gtag("config", "G-NJXNYGP1EZ", {
         send_page_view: false,
       });
-      window.addEventListener(
-        "load",
-        function () {
-          var loadGtag = function () {
-            var s = document.createElement("script");
-            s.async = true;
-            s.src = "https://www.googletagmanager.com/gtag/js?id=G-NJXNYGP1EZ";
-            document.head.appendChild(s);
-          };
-          if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(loadGtag, { timeout: 2500 });
-          } else {
-            window.setTimeout(loadGtag, 1200);
-          }
-        },
-        { once: true }
-      );
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-NJXNYGP1EZ";
+          document.head.appendChild(s);
+        }
+        ["pointerdown", "keydown", "scroll"].forEach(function (evt) {
+          window.addEventListener(evt, loadGtag, { once: true, passive: true });
+        });
+        window.addEventListener(
+          "load",
+          function () {
+            window.setTimeout(loadGtag, 4200);
+          },
+          { once: true }
+        );
+      })();
     </script>
   </head>
 

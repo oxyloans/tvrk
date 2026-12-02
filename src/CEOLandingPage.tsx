@@ -2,10 +2,11 @@ import React, { useState, useRef, useEffect, type ReactNode } from "react";
 import "./landing.css";
 
 import InitiativeHeader from "./InitiativeHeader";
+import ceoImg280 from "./assets/opt/ceo-img0-280.webp";
 import ceoImg360 from "./assets/opt/ceo-img0-360.webp";
-import ceoImg560 from "./assets/opt/ceo-img0-560.webp";
+import ceoImg430 from "./assets/opt/ceo-img0-430.webp";
+import shortFilm320 from "./assets/opt/short-film-320.webp";
 import shortFilm480 from "./assets/opt/short-film-480.webp";
-import shortFilm640 from "./assets/opt/short-film.webp";
 import ceoFactory480 from "./assets/opt/ceo-factory-480.webp";
 import ceoFactory640 from "./assets/opt/ceo-factory.webp";
 import subash480 from "./assets/opt/subash-480.webp";
@@ -38,7 +39,7 @@ const EcosystemModal = React.lazy(() => import("./EcosystemModal"));
 const FourPSection = React.lazy(() => import("./FourPSection"));
 
 const WALKIN_MAP_URL = "https://maps.app.goo.gl/isLGUCdN63q7vG3p7?g_st=iw";
-const HERO_IMAGE = ceoImg560;
+const HERO_IMAGE = ceoImg430;
 const INSTAGRAM_URL = "https://www.instagram.com/tvradhakrishna/";
 const INSTAGRAM_CARD_IMAGE = instaCardImg;
 const WHATSAPP_CHANNEL_URL =
@@ -228,14 +229,17 @@ const footerEcosystemLinks = [
   { label: "OXYCHAIN", href: "http://bmv.money:2750/" },
   { label: "OXYFINSERV", href: "https://www.oxyfinserv.com/" },
   { label: "OXYLOANS", href: "https://oxyloans.com/" },
+  { label: "DRAMA.MONEY", href: "https://drama.money/" },
+  { label: "OXYTALENT", href: "https://www.oxytalent.com" },
+  { label: "GCCMATE", href: "https://www.askoxy.ai/gccmate" },
 ];
 const OPPORTUNITY_CARDS = [
   {
     name: "Short Film Submissions",
-    image: shortFilm640,
-    srcSet: `${shortFilm480} 480w, ${shortFilm640} 640w`,
-    width: 640,
-    height: 303,
+    image: shortFilm480,
+    srcSet: `${shortFilm320} 320w, ${shortFilm480} 480w`,
+    width: 480,
+    height: 227,
     href: "/hisff-2027",
     external: false,
   },
@@ -625,15 +629,23 @@ function Portrait({ src, className = "" }: PortraitProps) {
       </div>
     );
   }
-  const isDefaultPortrait = src === ceoImg560;
+  const isDefaultPortrait = src === ceoImg430;
   return (
     <img
       src={src}
-      srcSet={isDefaultPortrait ? `${ceoImg360} 360w, ${ceoImg560} 559w` : undefined}
-      sizes={isDefaultPortrait ? "(max-width: 639px) 340px, 445px" : undefined}
+      srcSet={
+        isDefaultPortrait
+          ? `${ceoImg280} 280w, ${ceoImg360} 360w, ${ceoImg430} 430w`
+          : undefined
+      }
+      sizes={
+        isDefaultPortrait
+          ? "(max-width: 639px) 280px, (max-width: 1023px) 400px, 430px"
+          : undefined
+      }
       alt="Radhakrishna T, CEO and Co-Founder"
-      width={559}
-      height={640}
+      width={430}
+      height={492}
       fetchPriority="high"
       decoding="async"
       onError={() => setFailed(true)}
@@ -1194,7 +1206,7 @@ function OpportunityCards() {
                 alt={card.name}
                 fetchPriority={index === 0 ? "high" : undefined}
                 decoding="async"
-                loading="eager"
+                loading={index === 0 ? "eager" : "lazy"}
                 className="block h-auto w-[calc(100%+4px)] min-h-[calc(100%+4px)] rounded-xl object-contain shadow-[0_4px_16px_rgba(10,5,30,0.20)]"
               />
             </div>
@@ -1247,15 +1259,15 @@ function LoansHeroCard() {
       <div className="lhc-wrap">
         <style>{`
         .lhc-wrap{margin-top:14px;width:100%;max-width:752px}
-        .lhc-ring{position:relative;padding:1.5px;border-radius:16px;background:linear-gradient(120deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2);background-size:300% 300%;animation:lhc-ring 9s ease-in-out infinite}
+        .lhc-ring{position:relative;padding:1.5px;border-radius:16px;background:linear-gradient(120deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)}
         .lhc-card{position:relative;overflow:hidden;border-radius:14.5px;background:#2a1f7a;padding:12px 16px;color:#fff}
         .lhc-glow{position:absolute;top:-48px;right:-48px;width:136px;height:136px;border-radius:50%;background:rgba(168,240,210,.14);filter:blur(34px);pointer-events:none}
         .lhc-grid{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px 18px}
         .lhc-text{min-width:0;flex:1 1 auto}
         .lhc-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-        .lhc-tag{display:inline-flex;align-items:center;gap:6px;padding:3.5px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1d1550;background:linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2);background-size:300% 100%;box-shadow:0 0 12px rgba(168,240,210,.38),inset 0 1px 0 rgba(255,255,255,.6);animation:lhc-flow 6s ease-in-out infinite}
+        .lhc-tag{display:inline-flex;align-items:center;gap:6px;padding:3.5px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1d1550;background:linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff);box-shadow:0 0 12px rgba(168,240,210,.38),inset 0 1px 0 rgba(255,255,255,.6)}
         .lhc-dot{width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#1d1550;animation:lhc-dot 1.4s ease-in-out infinite}
-        .lhc-loan-title{display:block;margin:4px 0 0;font-family:'Sora','Segoe UI',Arial,sans-serif;font-size:clamp(2rem,3vw,2.5rem);font-weight:900;line-height:1;letter-spacing:-.045em;background:linear-gradient(100deg,#a8f0d2 0%,#ffffff 48%,#c9b6ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:lhc-shine 7s ease-in-out infinite}
+        .lhc-loan-title{display:block;margin:4px 0 0;font-family:'Sora','Segoe UI',Arial,sans-serif;font-size:clamp(2rem,3vw,2.5rem);font-weight:900;line-height:1;letter-spacing:-.045em;background:linear-gradient(100deg,#a8f0d2 0%,#ffffff 48%,#c9b6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
         .lhc-amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:5px 0 0;font-family:'Sora','Segoe UI',Arial,sans-serif;font-size:clamp(1rem,1.55vw,1.25rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;color:rgba(255,255,255,.88)}
         .lhc-amount-label{font-size:.76em;font-weight:700;color:rgba(255,255,255,.72)}
         .lhc-amount-value{color:#c9b6ff;white-space:nowrap}
@@ -1267,7 +1279,7 @@ function LoansHeroCard() {
         .lhc-action-row{display:flex;align-items:center;gap:8px}
         .lhc-btn{box-sizing:border-box;display:inline-flex;cursor:pointer;font-family:inherit;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;text-decoration:none;transition:transform .2s ease,background .2s ease,color .2s ease}
         .lhc-btn svg{width:14px;height:14px;flex-shrink:0}
-        .lhc-apply{flex:1;background:#a8f0d2;color:#0b3d2c;border:0;animation:lhc-pulse 2.4s ease-out infinite}
+        .lhc-apply{flex:1;background:#a8f0d2;color:#0b3d2c;border:0}
         .lhc-apply:hover{background:#ffffff;color:#0b3d2c;transform:translateY(-1.5px)}
         .lhc-info{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border:1px solid rgba(201,182,255,.65);background:rgba(255,255,255,.08);color:#ffffff}
         .lhc-info span{display:grid;width:17px;height:17px;place-items:center;border:1.5px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-size:11px;font-weight:800;line-height:1}
@@ -1416,10 +1428,14 @@ function LoansHeroCard() {
           </div>
         </div>
       </div>
-      <EcosystemModal
-        isOpen={ecosystemOpen}
-        onClose={() => setEcosystemOpen(false)}
-      />
+      {ecosystemOpen && (
+        <React.Suspense fallback={null}>
+          <EcosystemModal
+            isOpen={ecosystemOpen}
+            onClose={() => setEcosystemOpen(false)}
+          />
+        </React.Suspense>
+      )}
     </>
   );
 }
@@ -1626,7 +1642,7 @@ export default function CEOLandingPage({
     };
   }, []);
 
-  // A single observer handles directional, staggered entrance motion.
+  // A single observer handles staggered entrance motion without synchronous getBoundingClientRect reflows.
   // Elements remain visible when IntersectionObserver is unavailable.
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".ceo-modern");
@@ -1645,26 +1661,36 @@ export default function CEOLandingPage({
           "#platforms ~ section article, #platforms ~ section .liquid-glass",
       ),
     );
-    const viewportThreshold = window.innerHeight * 0.9;
-    // Batch all layout reads before any DOM writes to avoid forced reflows.
-    const offscreenItems = items.filter(
-      (el) => el.getBoundingClientRect().top >= viewportThreshold,
-    );
+    const initialized = new WeakSet<Element>();
+    const viewportThreshold = window.innerHeight * 0.95;
     const observer = new IntersectionObserver(
       (entries, observerInstance) => {
         entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          if (!initialized.has(el)) {
+            initialized.add(el);
+            if (
+              entry.isIntersecting ||
+              entry.boundingClientRect.top < viewportThreshold
+            ) {
+              observerInstance.unobserve(el);
+              return;
+            }
+            el.classList.add("motion-ready");
+            el.style.setProperty(
+              "--motion-delay",
+              `${(items.indexOf(el) % 3) * 45}ms`,
+            );
+            return;
+          }
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("motion-in");
-          observerInstance.unobserve(entry.target);
+          el.classList.add("motion-in");
+          observerInstance.unobserve(el);
         });
       },
       { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
-    offscreenItems.forEach((el, index) => {
-      el.classList.add("motion-ready");
-      el.style.setProperty("--motion-delay", `${(index % 3) * 45}ms`);
-      observer.observe(el);
-    });
+    items.forEach((el) => observer.observe(el));
     return () => {
       observer.disconnect();
       items.forEach((el) => {

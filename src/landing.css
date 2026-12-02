@@ -511,11 +511,11 @@
         }
 
         .ceo-page .ceo-factory-text {
-          animation: ceo-factory-color 10s steps(1, end) infinite;
+          color: #ffdfb9;
         }
 
         .ceo-page .ceo-pincode-text {
-          animation: ceo-pincode-color 10s steps(1, end) infinite;
+          color: #ffffff;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -855,8 +855,8 @@
         .ceo-modern .motion-ready.motion-in {opacity:1;transform:translate3d(0,0,0);}
         .ceo-modern .ceo-portrait-caption {display:none!important;}
         .ceo-modern .hero-journey-gradient {background:linear-gradient(110deg,#ffdfae,#ff9ecd,#d4b4ff,#89e8ff,#a8f7d6);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-        .ceo-modern .ceo-factory-text {animation:ceo-cta-colors 9s linear infinite!important;}
-        .ceo-modern .ceo-pincode-text {animation:ceo-cta-colors 9s linear infinite reverse!important;}
+        .ceo-modern .ceo-factory-text {color:#ffdfb9;}
+        .ceo-modern .ceo-pincode-text {color:#ffffff;}
         @keyframes ceo-cta-colors {0%,100%{color:#fff1cb}33%{color:#ffafdd}66%{color:#9be6ff}}
         .ceo-modern .hero-gloss-button {transform:translateZ(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 7px 20px rgba(25,17,65,.17);}
         .ceo-modern .hero-gloss-button:focus-visible,.ceo-modern a:focus-visible {outline:2px solid #ffbb83;outline-offset:3px;}
@@ -1052,7 +1052,7 @@
         @media (max-width: 767px) {
           .ceo-modern .ceo-aura-anim {
             animation: none !important;
-            opacity: 0.45;
+            opacity: 0.45; } .ceo-modern .ceo-portrait-float, .ceo-modern .lhc-apply::after, .ceo-modern .lhc-dot { animation: none !important;
           }
           .ceo-modern .liquid-glass,
           .ceo-modern .glass-card,

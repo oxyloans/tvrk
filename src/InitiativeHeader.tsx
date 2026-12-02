@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import "./header.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk.webp";
-import HEADER_LOGO_WHITE from "./assets/opt/tv-white.webp";
+import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk-210.webp";
+import HEADER_LOGO_WHITE from "./assets/opt/tv-white-210.webp";
 
 type InitiativeHeaderProps = {
   active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival";
@@ -53,6 +53,12 @@ export default function InitiativeHeader({
       const y = window.scrollY;
       const nextScrolled = y > 28;
       setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (y <= 0) {
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = "scaleX(0)";
+        }
+        return;
+      }
       if (maxScroll <= 0) {
         measureMaxScroll();
       }
@@ -75,12 +81,16 @@ export default function InitiativeHeader({
     if ("ResizeObserver" in window) {
       resizeObserver = new ResizeObserver(() => {
         maxScroll = 0;
-        scheduleUpdate();
+        if (window.scrollY > 0) {
+          scheduleUpdate();
+        }
       });
       resizeObserver.observe(document.documentElement);
     }
 
-    scheduleUpdate();
+    if (window.scrollY > 0) {
+      scheduleUpdate();
+    }
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", measureMaxScroll, { passive: true });
     return () => {
@@ -445,8 +455,8 @@ export default function InitiativeHeader({
               <img
                 src={HEADER_LOGO_WHITE}
                 alt="TV Radhakrishna"
-                width={360}
-                height={106}
+                width={210}
+                height={62}
                 decoding="async"
                 loading="eager"
                 className={`tvrk-logo-img tvrk-logo-white ${
@@ -457,8 +467,8 @@ export default function InitiativeHeader({
               <img
                 src={HEADER_LOGO_COLOR}
                 alt="TV Radhakrishna"
-                width={360}
-                height={106}
+                width={210}
+                height={62}
                 decoding="async"
                 loading="lazy"
                 className={`tvrk-logo-img tvrk-logo-color ${
