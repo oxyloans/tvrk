@@ -8,6 +8,7 @@ const HISFF2027Page = lazy(() => import("./HISFF2027Page"));
 const ZoomMeetSection = lazy(() => import("./GoogleMeetSection"));
 const OxyLinksPage = lazy(() => import("./OxyLinksPage"));
 const HiringPage = lazy(() => import("./wearehiring"));
+const BankPartnershipProposal = lazy(() => import("./BankPartnershipProposal"));
 
 function PageLoader() {
     return (<div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#241b67] bg-[radial-gradient(circle_at_center,rgba(255,216,181,0.12)_0%,rgba(36,27,103,0)_60%)] px-6 text-white" role="status" aria-live="polite" aria-busy="true">
@@ -124,6 +125,7 @@ function AppRoutes() {
           <Route path="/wearehiring" element={<HiringPage />} />
           <Route path="/hiring" element={<HiringPage />} />
           <Route path="*" element={<Navigate to="/" replace/>}/>
+          <Route path="/bank-proposal" element={<BankPartnershipProposal />} />
         </Routes>
       </Suspense>
     </PageErrorBoundary>);

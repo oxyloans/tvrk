@@ -1489,7 +1489,7 @@ function LendersInvestorsHeroCard() {
               >
                 i
               </span>
-              Explore Lenders &amp; Investors
+              Explore Lenders &amp; Investors Ecosystem
             </a>
           </div>
         </div>
