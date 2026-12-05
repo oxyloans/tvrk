@@ -248,7 +248,7 @@ const OPPORTUNITY_CARDS = [
     srcSet: `${gold480} 320w, ${gold480} 480w`,
     width: 480,
     height: 227,
-    href: "https://www.askoxy.ai/services/3144/sell-your-old-gold-at-market-p",
+    href: "/sell-your-old-gold",
     external: false,
   },
   {

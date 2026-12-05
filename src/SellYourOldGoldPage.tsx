@@ -2,11 +2,8 @@ import React, { useEffect } from "react";
 import {
   ArrowRight,
   BadgeIndianRupee,
-  Building2,
   CalendarDays,
-  CheckCircle2,
   ClipboardList,
-  Coins,
   Gem,
   Handshake,
   Landmark,
@@ -18,7 +15,10 @@ import {
   Zap,
 } from "lucide-react";
 import InitiativeHeader from "./InitiativeHeader";
-import goldSolutionsReference from "./assets/opt/gold-solutions-reference.png";
+import goldHero from "./assets/opt/html-gold-hero-transparent.png";
+import goldJewelleryCard from "./assets/opt/html-gold-jewellery.jpg";
+import goldBankCard from "./assets/opt/html-gold-bank.jpg";
+import goldReferralCard from "./assets/opt/html-gold-referral.jpg";
 import "./sell-your-old-gold.css";
 
 const trustPoints = [
@@ -80,33 +80,11 @@ function SectionHeading({ children, className = "" }: { children: React.ReactNod
 }
 
 function SolutionVisual({ kind }: { kind: (typeof solutions)[number]["visual"] }) {
-  const referenceStyle = { backgroundImage: `url(${goldSolutionsReference})` };
-
-  if (kind === "bank") {
-    return (
-      <div className="solution-visual solution-reference-art solution-visual-bank" style={referenceStyle} aria-hidden="true">
-        <Landmark className="solution-visual-main" />
-        <Coins className="solution-visual-coins" />
-        <span className="solution-visual-check"><CheckCircle2 /></span>
-      </div>
-    );
-  }
-
-  if (kind === "referral") {
-    return (
-      <div className="solution-visual solution-reference-art solution-visual-referral" style={referenceStyle} aria-hidden="true">
-        <Handshake className="solution-visual-main" />
-        <span className="referral-spark referral-spark-one">✦</span>
-        <span className="referral-spark referral-spark-two">✦</span>
-      </div>
-    );
-  }
-
+  const image = kind === "bank" ? goldBankCard : kind === "referral" ? goldReferralCard : goldJewelleryCard;
+  const alt = kind === "bank" ? "Bank with gold bars and release paperwork" : kind === "referral" ? "Handshake with a 1 percent referral badge" : "Gold jewellery and coins";
   return (
-    <div className="solution-visual solution-reference-art solution-visual-jewellery" style={referenceStyle} aria-hidden="true">
-      <Gem className="solution-visual-main" />
-      <Coins className="solution-visual-coins" />
-      <span className="jewellery-ring" />
+    <div className={`solution-visual solution-visual-${kind}`}>
+      <img src={image} alt={alt} />
     </div>
   );
 }
@@ -114,6 +92,16 @@ function SolutionVisual({ kind }: { kind: (typeof solutions)[number]["visual"] }
 export default function SellYourOldGoldPage() {
   useEffect(() => {
     document.title = "Sell Your Old Gold | oxyGold.ai";
+
+    const previousBodyBackground = document.body.style.backgroundColor;
+    const previousDocumentBackground = document.documentElement.style.backgroundColor;
+    document.body.style.backgroundColor = "#eadfff";
+    document.documentElement.style.backgroundColor = "#eadfff";
+
+    return () => {
+      document.body.style.backgroundColor = previousBodyBackground;
+      document.documentElement.style.backgroundColor = previousDocumentBackground;
+    };
   }, []);
 
   const scrollToDetails = () => {
@@ -137,8 +125,7 @@ export default function SellYourOldGoldPage() {
             <div className="gold-kicker"><BadgeIndianRupee aria-hidden="true" /> Gold Solutions, Made Simple</div>
             <h1 id="gold-hero-title">
               <span>Your Complete</span>
-              <strong>Gold Release &amp; Sale</strong>
-              <span>Partner</span>
+              <strong>Gold Release </strong>
             </h1>
             <div className="gold-swoosh" aria-hidden="true" />
             <p>
@@ -153,10 +140,8 @@ export default function SellYourOldGoldPage() {
           <div
             className="gold-hero-art"
             aria-label="Gold jewellery and coins"
-            role="img"
-            style={{ backgroundImage: `url(${goldSolutionsReference})` }}
           >
-            <span className="sr-only">Gold jewellery, coins and a radiant gold platform</span>
+            <img src={goldHero} alt="Gold jewellery, coins and a radiant gold platform" fetchPriority="high" />
           </div>
         </div>
 
@@ -208,7 +193,7 @@ export default function SellYourOldGoldPage() {
         </section>
 
         <section className="gold-shell gold-section gold-benefits" aria-labelledby="benefits-title">
-          <SectionHeading className="gold-section-heading-benefits"><span id="benefits-title">Why Choose <em>oxy<span>Gold</span>.ai?</em></span></SectionHeading>
+          <SectionHeading className="gold-section-heading-benefits"><span id="benefits-title">Why Choose Us?</span></SectionHeading>
           <div className="benefit-strip">
             {benefits.map(({ icon: Icon, title }) => (
               <div className="benefit-point" key={title}>
@@ -217,9 +202,16 @@ export default function SellYourOldGoldPage() {
               </div>
             ))}
           </div>
-          <a className="gold-bottom-cta" href="https://www.oxygold.ai/" target="_blank" rel="noopener noreferrer">
-            Visit oxyGold.ai <ArrowRight aria-hidden="true" />
-          </a>
+          <div className="gold-interest-card" aria-labelledby="interest-title">
+            <div>
+              <span className="gold-interest-kicker">Ready when you are</span>
+              <h3 id="interest-title">Want to sell your old gold?</h3>
+              <p>Share your requirement and get a clear next step from the ASKOXY team.</p>
+            </div>
+            <a className="gold-bottom-cta" href="https://www.askoxy.ai/services/3144/sell-your-old-gold-at-market-p" target="_blank" rel="noopener noreferrer">
+              I&apos;m Interested <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
         </section>
       </div>
 
