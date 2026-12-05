@@ -7,6 +7,7 @@ import ceoImg360 from "./assets/opt/ceo-img0-360.webp";
 import ceoImg430 from "./assets/opt/ceo-img0-430.webp";
 import shortFilm320 from "./assets/opt/short-film-320.webp";
 import shortFilm480 from "./assets/opt/short-film-480.webp";
+import gold480 from "./assets/opt/gold.webp";
 import ceoFactory480 from "./assets/opt/ceo-factory-480.webp";
 import ceoFactory640 from "./assets/opt/ceo-factory.webp";
 import subash480 from "./assets/opt/subash-480.webp";
@@ -242,12 +243,12 @@ const footerEcosystemLinks = [
 ];
 const OPPORTUNITY_CARDS = [
   {
-    name: "Short Film Submissions",
-    image: shortFilm480,
-    srcSet: `${shortFilm320} 320w, ${shortFilm480} 480w`,
+    name: "Gold & Silver",
+    image: gold480,
+    srcSet: `${gold480} 320w, ${gold480} 480w`,
     width: 480,
     height: 227,
-    href: "/hisff-2027",
+    href: "https://www.askoxy.ai/services/3144/sell-your-old-gold-at-market-p",
     external: false,
   },
   {
@@ -2006,7 +2007,7 @@ export default function CEOLandingPage({
                 className="ceo-gradient-heading hero-journey-gradient font-display mt-3.5 max-w-[760px] text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold leading-[0.96] tracking-[-0.05em] sm:mt-4 sm:text-[clamp(2.5rem,4vw,3.6rem)] lg:mt-3"
               >
                 <span className="block">Every Journey.</span>
-                <span className="mt-1 block sm:mt-1.5">One Partner.</span>
+                <span className="mt-1 block sm:mt-1.5">One AI Partner.</span>
               </h1>
               <p className="mt-5 max-w-[680px] text-[15px] font-semibold leading-7 text-white sm:mt-6 lg:mt-4 sm:text-[17px] lg:text-[18px]">
                 From birth to legacy, we’re with you at every turn.
