@@ -15,10 +15,11 @@ import {
   Zap,
 } from "lucide-react";
 import InitiativeHeader from "./InitiativeHeader";
-import goldHero from "./assets/opt/html-gold-hero-transparent.png";
-import goldJewelleryCard from "./assets/opt/html-gold-jewellery.jpg";
-import goldBankCard from "./assets/opt/html-gold-bank.jpg";
-import goldReferralCard from "./assets/opt/html-gold-referral.jpg";
+import goldHero520 from "./assets/opt/html-gold-hero-520.webp";
+import goldHero760 from "./assets/opt/html-gold-hero-760.webp";
+import goldJewelleryCard from "./assets/opt/html-gold-jewellery.webp";
+import goldBankCard from "./assets/opt/html-gold-bank.webp";
+import goldReferralCard from "./assets/opt/html-gold-referral.webp";
 import "./sell-your-old-gold.css";
 
 const trustPoints = [
@@ -81,10 +82,23 @@ function SectionHeading({ children, className = "" }: { children: React.ReactNod
 
 function SolutionVisual({ kind }: { kind: (typeof solutions)[number]["visual"] }) {
   const image = kind === "bank" ? goldBankCard : kind === "referral" ? goldReferralCard : goldJewelleryCard;
+  const dims =
+    kind === "bank"
+      ? { width: 260, height: 137 }
+      : kind === "referral"
+        ? { width: 270, height: 150 }
+        : { width: 275, height: 145 };
   const alt = kind === "bank" ? "Bank with gold bars and release paperwork" : kind === "referral" ? "Handshake with a 1 percent referral badge" : "Gold jewellery and coins";
   return (
     <div className={`solution-visual solution-visual-${kind}`}>
-      <img src={image} alt={alt} />
+      <img
+        src={image}
+        alt={alt}
+        width={dims.width}
+        height={dims.height}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 }
@@ -141,7 +155,16 @@ export default function SellYourOldGoldPage() {
             className="gold-hero-art"
             aria-label="Gold jewellery and coins"
           >
-            <img src={goldHero} alt="Gold jewellery, coins and a radiant gold platform" fetchPriority="high" />
+            <img
+              src={goldHero760}
+              srcSet={`${goldHero520} 520w, ${goldHero760} 760w`}
+              sizes="(max-width: 700px) 92vw, 560px"
+              width={760}
+              height={638}
+              alt="Gold jewellery, coins and a radiant gold platform"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </div>
 

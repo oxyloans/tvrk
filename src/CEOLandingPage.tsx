@@ -5,11 +5,8 @@ import InitiativeHeader from "./InitiativeHeader";
 import ceoImg280 from "./assets/opt/ceo-img0-280.webp";
 import ceoImg360 from "./assets/opt/ceo-img0-360.webp";
 import ceoImg430 from "./assets/opt/ceo-img0-430.webp";
-import shortFilm320 from "./assets/opt/short-film-320.webp";
-import shortFilm480 from "./assets/opt/short-film-480.webp";
-import gold480 from "./assets/opt/gold.webp";
-import ceoFactory480 from "./assets/opt/ceo-factory-480.webp";
-import ceoFactory640 from "./assets/opt/ceo-factory.webp";
+import gold320 from "./assets/opt/gold-320.webp";
+import gold480 from "./assets/opt/gold-480.webp";
 import subash480 from "./assets/opt/subash-480.webp";
 import subash640 from "./assets/opt/subash.webp";
 import ramadevi480 from "./assets/opt/ramadevi-480.webp";
@@ -240,12 +237,13 @@ const footerEcosystemLinks = [
   { label: "DRAMA.MONEY", href: "https://drama.money/" },
   { label: "OXYTALENT", href: "https://www.oxytalent.com" },
   { label: "GCCMATE", href: "https://www.askoxy.ai/gccmate" },
+  { label: "OXYJET.CLUB", href: "https://www.oxyjet.club/" },
 ];
 const OPPORTUNITY_CARDS = [
   {
     name: "Gold & Silver",
     image: gold480,
-    srcSet: `${gold480} 320w, ${gold480} 480w`,
+    srcSet: `${gold320} 320w, ${gold480} 480w`,
     width: 480,
     height: 227,
     href: "/sell-your-old-gold",
