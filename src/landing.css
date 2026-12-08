@@ -125,6 +125,11 @@
         /* 2026 cinematic polish — fast transforms, no GIF or scroll polling. */
         .ceo-modern { isolation:isolate; }
         .ceo-modern main section { position:relative; }
+        .ceo-modern main > section:nth-of-type(n+2),
+        .ceo-modern footer {
+          content-visibility: auto;
+          contain-intrinsic-size: auto 650px;
+        }
         .ceo-modern main section:not(#platforms) { scroll-margin-top:92px; }
         .ceo-modern .ceo-reveal { opacity:0; transform:translate3d(0,22px,0); filter:blur(5px); transition:opacity .72s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .8s ease; transition-delay:var(--reveal-delay,0ms); }
         .ceo-modern .ceo-reveal.is-visible { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }

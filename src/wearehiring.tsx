@@ -166,7 +166,7 @@ export default function HiringPage() {
             `}</style>
             <div id="hiring-banner-frame">
               <img
-                src="https://i.ibb.co/v54VP5x/walkin-nov-DDk533l3.png"
+                src={walkinNov}
                 alt="Hiring Social Media Executive (Fresher) — walk-in November 28, D Side, Miyapur Metro, 10 AM to 6 PM"
                 width={841}
                 height={209}

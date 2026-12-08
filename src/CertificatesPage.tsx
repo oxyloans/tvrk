@@ -211,13 +211,31 @@ export default function CertificatesPage() {
                           className="h-full w-full object-contain bg-white p-3"
                         />
                       ) : (
-                        <iframe
-                          src={certificate.previewUrl}
-                          title={`${certificate.title} preview`}
-                          className="pointer-events-none h-full w-full border-0 bg-white"
-                          loading="lazy"
-                          tabIndex={-1}
-                        />
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#f8fafc] via-[#f1f5f9] to-[#e7eef8] px-6 text-center">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d6e2f2] bg-white text-[#2F5FAA] shadow-sm">
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="h-6 w-6"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.9"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                              <path d="M14 2v6h6" />
+                              <path d="M8 13h8" />
+                              <path d="M8 17h5" />
+                            </svg>
+                          </div>
+                          <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F5FAA]">
+                            Verified Document
+                          </p>
+                          <p className="mt-1 line-clamp-1 text-xs font-medium text-[#475467]">
+                            Click to preview certificate
+                          </p>
+                        </div>
                       )}
 
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition group-hover:opacity-100" />

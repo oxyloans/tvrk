@@ -69,13 +69,13 @@
           s.src = "https://www.googletagmanager.com/gtag/js?id=G-NJXNYGP1EZ";
           document.head.appendChild(s);
         }
-        ["pointerdown", "keydown", "scroll"].forEach(function (evt) {
+        ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (evt) {
           window.addEventListener(evt, loadGtag, { once: true, passive: true });
         });
         window.addEventListener(
           "load",
           function () {
-            window.setTimeout(loadGtag, 4200);
+            window.setTimeout(loadGtag, 8500);
           },
           { once: true }
         );

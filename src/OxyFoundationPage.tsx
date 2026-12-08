@@ -1,8 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import InitiativeHeader from "./InitiativeHeader";
+import foundationDonationImg from "./assets/opt/foundation-donation.webp";
+import foundationRadhaImg from "./assets/opt/foundation-radha.webp";
+import foundationRanaImg from "./assets/opt/foundation-rana.webp";
+import foundationC4Img from "./assets/opt/foundation-c4.webp";
+import foundationDs3Img from "./assets/opt/foundation-ds3.webp";
+import foundationDs4Img from "./assets/opt/foundation-ds4.webp";
+import foundationDs5Img from "./assets/opt/foundation-ds5.webp";
+import foundationDs72Img from "./assets/opt/foundation-ds72.webp";
+import foundationDs1Img from "./assets/opt/foundation-ds1.webp";
 
-const BRAND_BLUE = "#3B82C4";
-const BRAND_GREEN = "#51B85B";
+const BRAND_BLUE = "#2563A6";
+const BRAND_GREEN = "#1F7A29";
 
 type VideoLanguage = "English" | "Telugu";
 
@@ -25,32 +34,32 @@ const videos: Record<
 };
 
 const FOUNDATION_IMAGES = {
-  donation: "https://i.ibb.co/HpPXmYkZ/foundation.png",
-  greenElectionsLead: "https://i.ibb.co/hFNcjP1T/RADHA.png",
-  oxy19Recognition: "https://i.ibb.co/YF888ZKv/RANA.png",
+  donation: foundationDonationImg,
+  greenElectionsLead: foundationRadhaImg,
+  oxy19Recognition: foundationRanaImg,
   climateMission: [
     {
-      src: "https://i.ibb.co/bg7C7PSC/C4.jpg",
+      src: foundationC4Img,
       alt: "OXY Foundation climate mission visual",
     },
     {
-      src: "https://i.ibb.co/tTnG5J85/DS3.jpg",
+      src: foundationDs3Img,
       alt: "OXY Foundation Mission 51 Billions to Zero visual",
     },
     {
-      src: "https://i.ibb.co/kVS6xccv/DS4.jpg",
+      src: foundationDs4Img,
       alt: "OXY Foundation climate awareness visual",
     },
     {
-      src: "https://i.ibb.co/Kcrqbqbv/DS5.jpg",
+      src: foundationDs5Img,
       alt: "OXY Foundation climate awareness visual",
     },
     {
-      src: "https://i.ibb.co/8DSZwNDH/DS72.jpg",
+      src: foundationDs72Img,
       alt: "OXY Foundation climate awareness visual",
     },
     {
-      src: "https://i.ibb.co/Ng6vfshj/DS1.jpg",
+      src: foundationDs1Img,
       alt: "OXY Foundation climate awareness visual",
     },
   ],
@@ -406,7 +415,7 @@ function SectionHeading({
     <div
       className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl`}
     >
-      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#3B82C4]">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#2563A6]">
         {eyebrow}
       </p>
       <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] text-slate-950 sm:text-3xl lg:text-[2.35rem]">
@@ -485,7 +494,7 @@ function FloatingScrollNavigator() {
         onClick={scrollToTop}
         title="Scroll to Top"
         aria-label="Scroll to top of page"
-        className="group grid h-12 w-12 place-items-center rounded-full border border-slate-300/80 bg-white/95 text-slate-800 shadow-[0_12px_32px_rgba(15,23,42,0.18)] backdrop-blur-md transition hover:border-[#3B82C4] hover:text-[#3B82C4] hover:shadow-[0_16px_36px_rgba(59,130,196,0.25)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82C4]"
+        className="group grid h-12 w-12 place-items-center rounded-full border border-slate-300/80 bg-white/95 text-slate-800 shadow-[0_12px_32px_rgba(15,23,42,0.18)] backdrop-blur-md transition hover:border-[#3B82C4] hover:text-[#2563A6] hover:shadow-[0_16px_36px_rgba(59,130,196,0.25)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82C4]"
       >
         <svg
           width="20"
@@ -590,7 +599,7 @@ export default function OxyFoundationPage() {
                 <OxyFoundationWordmark className="text-2xl sm:text-3xl" />
                 <h1 className="mt-4 max-w-xl text-3xl font-black leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-4xl lg:text-[3.3rem]">
                   Awareness today.
-                  <span className="block text-[#51B85B]">
+                  <span className="block text-[#1F7A29]">
                     A greener tomorrow.
                   </span>
                 </h1>
@@ -609,8 +618,8 @@ export default function OxyFoundationPage() {
                       aria-pressed={language === item}
                       className={`rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
                         language === item
-                          ? "bg-[#3B82C4] text-white shadow-sm"
-                          : "text-[#3478ad] hover:bg-[#f2f8fc]"
+                          ? "bg-[#2563A6] text-white shadow-sm"
+                          : "text-[#2563A6] hover:bg-[#f2f8fc]"
                       }`}
                     >
                       {item}
@@ -652,7 +661,7 @@ export default function OxyFoundationPage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`text-xs font-black ${index % 2 === 0 ? "text-[#3B82C4]" : "text-[#51B85B]"}`}
+                      className={`text-xs font-black ${index % 2 === 0 ? "text-[#2563A6]" : "text-[#1F7A29]"}`}
                     >
                       {item.number}
                     </span>
@@ -680,7 +689,7 @@ export default function OxyFoundationPage() {
 >
   <div className="mx-auto tvrk-container">
     <div className="mx-auto mb-7 max-w-3xl text-center sm:mb-9">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3B82C4]">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563A6]">
         Make a difference
       </p>
 
@@ -722,7 +731,7 @@ export default function OxyFoundationPage() {
         <div className="mb-5 flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EDF6FC] text-[#3B82C4]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EDF6FC] text-[#2563A6]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -739,7 +748,7 @@ export default function OxyFoundationPage() {
           </span>
 
           <div className="min-w-0">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-medium text-slate-600">
               Direct bank transfer
             </p>
             <h3 className="mt-0.5 break-words text-lg font-bold text-slate-950 sm:text-xl">
@@ -750,7 +759,7 @@ export default function OxyFoundationPage() {
 
         <dl className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200">
           <div className="px-4 py-4 sm:px-5">
-            <dt className="text-xs font-medium text-slate-500">
+            <dt className="text-xs font-medium text-slate-600">
               Account Name
             </dt>
             <dd className="mt-1.5 break-words text-sm font-bold leading-6 text-slate-900 sm:text-base">
@@ -758,42 +767,42 @@ export default function OxyFoundationPage() {
             </dd>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 bg-gradient-to-r from-[#EDF6FC] to-[#F3FAF5] px-4 py-4 sm:px-5">
-            <div className="min-w-0 flex-1">
-              <dt className="text-xs font-medium text-slate-500">
-                Account Number
-              </dt>
-              <dd className="mt-1.5 break-all text-base font-bold tabular-nums tracking-wide text-slate-950 sm:text-lg">
+          <div className="px-4 py-4 sm:px-5 bg-gradient-to-r from-[#EDF6FC] to-[#F3FAF5]">
+            <dt className="text-xs font-medium text-slate-600">
+              Account Number
+            </dt>
+            <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+              <span className="min-w-0 flex-1 break-all text-base font-bold tabular-nums tracking-wide text-slate-950 sm:text-lg">
                 {DONATION_DETAILS.accountNumber}
-              </dd>
-            </div>
-            <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-11">
-              <CopyValueButton
-                value={DONATION_DETAILS.accountNumber}
-                label="account number"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-4 sm:px-5">
-            <div className="min-w-0 flex-1">
-              <dt className="text-xs font-medium text-slate-500">
-                IFSC Code
-              </dt>
-              <dd className="mt-1.5 break-all text-sm font-bold tracking-wide text-slate-900 sm:text-base">
-                {DONATION_DETAILS.ifsc}
-              </dd>
-            </div>
-            <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-11">
-              <CopyValueButton
-                value={DONATION_DETAILS.ifsc}
-                label="IFSC code"
-              />
-            </div>
+              </span>
+              <span className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-11">
+                <CopyValueButton
+                  value={DONATION_DETAILS.accountNumber}
+                  label="account number"
+                />
+              </span>
+            </dd>
           </div>
 
           <div className="px-4 py-4 sm:px-5">
-            <dt className="text-xs font-medium text-slate-500">
+            <dt className="text-xs font-medium text-slate-600">
+              IFSC Code
+            </dt>
+            <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
+              <span className="min-w-0 flex-1 break-all text-sm font-bold tracking-wide text-slate-900 sm:text-base">
+                {DONATION_DETAILS.ifsc}
+              </span>
+              <span className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-11">
+                <CopyValueButton
+                  value={DONATION_DETAILS.ifsc}
+                  label="IFSC code"
+                />
+              </span>
+            </dd>
+          </div>
+
+          <div className="px-4 py-4 sm:px-5">
+            <dt className="text-xs font-medium text-slate-600">
               Branch
             </dt>
             <dd className="mt-1.5 break-words text-sm font-semibold leading-6 text-slate-900 sm:text-base">
@@ -802,7 +811,7 @@ export default function OxyFoundationPage() {
           </div>
         </dl>
 
-        <p className="mt-4 text-xs leading-5 text-slate-500">
+        <p className="mt-4 text-xs leading-5 text-slate-600">
           Please verify the account name, account number, and IFSC before
           completing your transfer.
         </p>
@@ -835,7 +844,7 @@ export default function OxyFoundationPage() {
               </div>
 
               <div className="p-4 sm:p-6 lg:p-7">
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#3B82C4]">
+                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#2563A6]">
                   Program at a glance
                 </p>
                 <h3 className="mt-2 text-2xl font-black tracking-[-0.03em] text-slate-950 sm:text-3xl">
@@ -849,11 +858,11 @@ export default function OxyFoundationPage() {
                       className={`rounded-[18px] p-4 ${index % 2 === 0 ? "bg-[#f1f7fc]" : "bg-[#f2faf3]"}`}
                     >
                       <p
-                        className={`text-2xl font-black tracking-[-0.04em] ${index % 2 === 0 ? "text-[#3B82C4]" : "text-[#51B85B]"}`}
+                        className={`text-2xl font-black tracking-[-0.04em] ${index % 2 === 0 ? "text-[#2563A6]" : "text-[#1F7A29]"}`}
                       >
                         {item.value}
                       </p>
-                      <p className="mt-2 text-[10px] font-semibold leading-4 text-slate-500">
+                      <p className="mt-2 text-[10px] font-semibold leading-4 text-slate-600">
                         {item.label}
                       </p>
                     </div>
@@ -869,7 +878,7 @@ export default function OxyFoundationPage() {
                   className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-[0_12px_36px_rgba(15,23,42,.04)]"
                 >
                   <span
-                    className={`text-xs font-black ${index % 2 === 0 ? "text-[#3B82C4]" : "text-[#51B85B]"}`}
+                    className={`text-xs font-black ${index % 2 === 0 ? "text-[#2563A6]" : "text-[#1F7A29]"}`}
                   >
                     {item.number}
                   </span>
@@ -886,14 +895,14 @@ export default function OxyFoundationPage() {
             <div className="mt-7 overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_14px_44px_rgba(15,23,42,.045)]">
               <div className="border-b border-slate-100 px-5 py-5 sm:px-6 lg:flex lg:items-end lg:justify-between lg:gap-6">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#51B85B]">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#1F7A29]">
                     Eligibility
                   </p>
                   <h3 className="mt-2 text-2xl font-black tracking-[-0.03em] text-slate-950">
                     Who can pitch?
                   </h3>
                 </div>
-                <p className="mt-2 max-w-xl text-xs font-semibold leading-5 text-slate-500 lg:mt-0 lg:text-right">
+                <p className="mt-2 max-w-xl text-xs font-semibold leading-5 text-slate-600 lg:mt-0 lg:text-right">
                   Four core requirements for participating startups.
                 </p>
               </div>
@@ -908,8 +917,8 @@ export default function OxyFoundationPage() {
                       <span
                         className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-black ${
                           index % 2 === 0
-                            ? "bg-[#edf6fd] text-[#3478ad]"
-                            : "bg-[#eef8ef] text-[#3f9f49]"
+                            ? "bg-[#edf6fd] text-[#2563A6]"
+                            : "bg-[#eef8ef] text-[#1F7A29]"
                         }`}
                       >
                         {index + 1}
@@ -926,17 +935,17 @@ export default function OxyFoundationPage() {
             <div className="mt-5 rounded-[26px] border border-slate-200 bg-white p-5 shadow-[0_14px_44px_rgba(15,23,42,.045)] sm:p-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#3B82C4]">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#2563A6]">
                     Prime pitching sectors
                   </p>
                   <h3 className="mt-2 text-2xl font-black tracking-[-0.03em] text-slate-950">
                     Explore 10 startup sectors
                   </h3>
                 </div>
-                <p className="text-xs font-semibold text-slate-500 sm:hidden">
+                <p className="text-xs font-semibold text-slate-600 sm:hidden">
                   Swipe to explore →
                 </p>
-                <p className="hidden max-w-md text-right text-xs font-semibold leading-5 text-slate-500 sm:block">
+                <p className="hidden max-w-md text-right text-xs font-semibold leading-5 text-slate-600 sm:block">
                   Explore opportunities across technology, sustainability and everyday life.
                 </p>
               </div>
@@ -955,7 +964,7 @@ export default function OxyFoundationPage() {
                     <div className="flex items-center justify-between gap-3 pt-1">
                       <span
                         className={`text-[11px] font-black tracking-[0.08em] ${
-                          index % 2 === 0 ? "text-[#3478ad]" : "text-[#3f9f49]"
+                          index % 2 === 0 ? "text-[#2563A6]" : "text-[#1F7A29]"
                         }`}
                       >
                         {number}
@@ -983,7 +992,7 @@ export default function OxyFoundationPage() {
           <div className="mx-auto tvrk-container">
             <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#51B85B]">
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1F7A29]">
                   Mission: 51 Billions → Zero
                 </p>
                 <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] text-slate-950 sm:text-3xl">
@@ -1060,7 +1069,7 @@ export default function OxyFoundationPage() {
 
               <div className="flex flex-col justify-between rounded-[24px] border border-slate-200 bg-[linear-gradient(180deg,#ffffff_0%,#f8fbfd_100%)] p-5 shadow-[0_16px_46px_rgba(15,23,42,.045)] sm:p-6">
                 <div>
-                  <span className="inline-flex rounded-full bg-[#eef8ef] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#3f9f49]">
+                  <span className="inline-flex rounded-full bg-[#eef8ef] px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-[#1F7A29]">
                     Zero Emission Mission
                   </span>
                   <h3 className="mt-4 text-2xl font-black leading-tight tracking-[-0.035em] text-slate-950 sm:text-3xl">
@@ -1076,18 +1085,18 @@ export default function OxyFoundationPage() {
 
                 <div className="mt-5 grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-3">
                   <div className="rounded-[16px] border border-blue-100 bg-[#f2f8fd] p-3 sm:p-4">
-                    <p className="text-xl font-black text-[#3B82C4] sm:text-2xl">
+                    <p className="text-xl font-black text-[#2563A6] sm:text-2xl">
                       51B
                     </p>
-                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-500 sm:text-xs">
+                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-600 sm:text-xs">
                       campaign reference
                     </p>
                   </div>
                   <div className="rounded-[16px] border border-emerald-100 bg-[#f2faf3] p-3 sm:p-4">
-                    <p className="text-xl font-black text-[#51B85B] sm:text-2xl">
+                    <p className="text-xl font-black text-[#1F7A29] sm:text-2xl">
                       ZERO
                     </p>
-                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-500 sm:text-xs">
+                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-600 sm:text-xs">
                       long-term direction
                     </p>
                   </div>
@@ -1095,7 +1104,7 @@ export default function OxyFoundationPage() {
                     <p className="text-xl font-black text-slate-900 sm:text-2xl">
                       6
                     </p>
-                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-500 sm:text-xs">
+                    <p className="mt-1 text-[10px] font-bold leading-4 text-slate-600 sm:text-xs">
                       campaign visuals
                     </p>
                   </div>
@@ -1110,7 +1119,7 @@ export default function OxyFoundationPage() {
           <div className="mx-auto w-full tvrk-container">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_32px_rgba(15,23,42,0.04)] sm:rounded-3xl">
               <div className="border-b border-slate-100 bg-gradient-to-r from-[#EFF6FC] via-white to-[#F1F9F2] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#3478AD]">OXY Foundation Proposal</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2563A6]">OXY Foundation Proposal</p>
                 <h2 id="green-elections-heading" className="mt-2 text-2xl font-bold leading-tight tracking-tight text-slate-950 sm:text-3xl">
                   Green Elections <span className="text-[#419A49]">in India</span>
                 </h2>
@@ -1125,13 +1134,13 @@ export default function OxyFoundationPage() {
                       <SafeImage src={FOUNDATION_IMAGES.greenElectionsLead} alt="Radhakrishna Thatavarti" className="aspect-[4/3] w-full object-contain" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-semibold text-slate-500">Proposal led by</p>
+                      <p className="text-[11px] font-semibold text-slate-600">Proposal led by</p>
                       <h3 className="mt-1 break-words text-sm font-bold leading-5 text-slate-900 sm:text-base sm:leading-6">Radhakrishna Thatavarti</h3>
-                      <p className="mt-1 text-xs font-semibold leading-5 text-[#3478AD]">OXY Foundation</p>
+                      <p className="mt-1 text-xs font-semibold leading-5 text-[#2563A6]">OXY Foundation</p>
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs">
-                    <span className="text-slate-500">Proposal date</span>
+                    <span className="text-slate-600">Proposal date</span>
                     <time dateTime="2024-03-20" className="font-semibold text-slate-700">20 March 2024</time>
                   </div>
                 </aside>
@@ -1140,7 +1149,7 @@ export default function OxyFoundationPage() {
                   <ol className="mt-2 grid min-w-0 gap-x-6 sm:grid-cols-2 lg:gap-x-8">
                     {greenElectionPoints.map((item, index) => (
                       <li key={item.title} className="flex min-w-0 items-start gap-3 border-b border-slate-100 py-4">
-                        <span aria-hidden="true" className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${index % 2 === 0 ? "bg-[#EDF5FC] text-[#3478AD]" : "bg-[#EEF8EF] text-[#398442]"}`}>
+                        <span aria-hidden="true" className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${index % 2 === 0 ? "bg-[#EDF5FC] text-[#2563A6]" : "bg-[#EEF8EF] text-[#1F7A29]"}`}>
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div className="min-w-0">
@@ -1171,7 +1180,7 @@ export default function OxyFoundationPage() {
                   className="grid gap-4 border-b border-slate-200 p-5 last:border-b-0 sm:p-6 md:grid-cols-[minmax(0,.34fr)_minmax(0,.66fr)] md:gap-7"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#edf6fd] text-[11px] font-black text-[#3478ad]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#edf6fd] text-[11px] font-black text-[#2563A6]">
                       {index + 1}
                     </span>
                     <h3 className="pt-1 text-sm font-black text-slate-900 sm:text-base">
@@ -1201,7 +1210,7 @@ export default function OxyFoundationPage() {
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className={`grid h-9 w-9 place-items-center rounded-xl ${index % 2 === 0 ? "bg-[#edf6fd] text-[#3478ad]" : "bg-[#eef8ef] text-[#3f9f49]"}`}
+                      className={`grid h-9 w-9 place-items-center rounded-xl ${index % 2 === 0 ? "bg-[#edf6fd] text-[#2563A6]" : "bg-[#eef8ef] text-[#1F7A29]"}`}
                     >
                       {index % 2 === 0 ? (
                         <ChartIcon className="h-4 w-4" />
@@ -1242,7 +1251,7 @@ export default function OxyFoundationPage() {
 
               <div>
                 <OxyFoundationWordmark className="text-2xl sm:text-3xl" />
-                <p className="mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-[#51B85B]">
+                <p className="mt-4 text-[10px] font-black uppercase tracking-[0.18em] text-[#1F7A29]">
                   Recognition mentioned in the supplied material
                 </p>
                 <h2 className="mt-2 text-3xl font-black tracking-[-0.04em] text-slate-950 sm:text-4xl">
@@ -1254,7 +1263,7 @@ export default function OxyFoundationPage() {
                   Radhakrishna&apos;s role in those efforts during the COVID-19
                   period.
                 </p>
-                <p className="mt-3 text-xs font-semibold leading-5 text-slate-500">
+                <p className="mt-3 text-xs font-semibold leading-5 text-slate-600">
                   This section preserves the recognition as described in the
                   supplied material and does not independently expand the claim.
                 </p>
@@ -1264,7 +1273,7 @@ export default function OxyFoundationPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-100 bg-white py-7 text-center text-xs font-semibold text-slate-500">
+      <footer className="border-t border-slate-100 bg-white py-7 text-center text-xs font-semibold text-slate-600">
         <div className="mx-auto flex tvrk-container flex-col items-center gap-2">
           <OxyFoundationWordmark className="text-lg" />
           <p>© {new Date().getFullYear()} OXY Foundation</p>

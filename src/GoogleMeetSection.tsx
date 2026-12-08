@@ -1,11 +1,13 @@
 import React from "react";
 import { SiZoom } from "react-icons/si";
 import InitiativeHeader from "./InitiativeHeader";
+import zoomMeet420 from "./assets/opt/zoommeet-420.webp";
+import zoomMeet600 from "./assets/opt/zoommeet-600.webp";
 
 // Change only these constants whenever your Zoom details or poster change.
 export const ZOOM_MEET_URL =
   "https://us06web.zoom.us/j/83426047733?pwd=BKaIwjmah7iidb2s9F1bPK8uv9tMDg.1";
-export const ZOOM_MEET_IMAGE_URL = "https://i.ibb.co/xq7jxKQm/zoommeetaa.png"; // Replace later
+export const ZOOM_MEET_IMAGE_URL = zoomMeet600; // Replace later
 export const MEETING_TIME = "08:00 PM IST";
 
 const TOPICS = [
@@ -140,7 +142,16 @@ export default function ZoomMeetSection() {
           </div>
           {/* Exactly one poster; replace ZOOM_MEET_IMAGE_URL above when ready. */}
           <div className="zoom-art">
-            <img src={ZOOM_MEET_IMAGE_URL} alt="Daily Zoom Meet poster" width={600} height={800} decoding="async" fetchPriority="high" />
+            <img
+              src={ZOOM_MEET_IMAGE_URL}
+              srcSet={`${zoomMeet420} 420w, ${zoomMeet600} 431w`}
+              sizes="(max-width: 767px) 90vw, 431px"
+              alt="Daily Zoom Meet poster"
+              width={431}
+              height={640}
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
         </section>
       </main>

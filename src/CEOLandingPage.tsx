@@ -7,6 +7,10 @@ import ceoImg360 from "./assets/opt/ceo-img0-360.webp";
 import ceoImg430 from "./assets/opt/ceo-img0-430.webp";
 import gold320 from "./assets/opt/gold-320.webp";
 import gold480 from "./assets/opt/gold-480.webp";
+import hiringCard480 from "./assets/opt/hiring-card-480.webp";
+import hiringCard640 from "./assets/opt/hiring-card-640.webp";
+import goldOffer480 from "./assets/opt/gold-offer-480.webp";
+import goldOffer640 from "./assets/opt/gold-offer-640.webp";
 import subash480 from "./assets/opt/subash-480.webp";
 import subash640 from "./assets/opt/subash.webp";
 import ramadevi480 from "./assets/opt/ramadevi-480.webp";
@@ -251,21 +255,19 @@ const OPPORTUNITY_CARDS = [
   },
   {
     name: "We Are Hiring",
-    image: "https://i.ibb.co/Kz6MVs8G/hiring1-1.png",
-    srcSet:
-      "https://i.ibb.co/Kz6MVs8G/hiring1-1.png 480w, https://i.ibb.co/Kz6MVs8G/hiring1-1.png 639w",
-    width: 639,
-    height: 302,
+    image: hiringCard640,
+    srcSet: `${hiringCard480} 480w, ${hiringCard640} 640w`,
+    width: 640,
+    height: 303,
     href: "https://www.askoxy.ai/main/askoxyjobs",
     external: true,
   },
   {
     name: "Buy 5 Grams. Win 5 Grams",
-    image: "https://i.ibb.co/MybV74Gz/gold1-1.png",
-    srcSet:
-      "https://i.ibb.co/MybV74Gz/gold1-1.png 480w, https://i.ibb.co/MybV74Gz/gold1-1.png 639w",
-    width: 639,
-    height: 302,
+    image: goldOffer640,
+    srcSet: `${goldOffer480} 480w, ${goldOffer640} 640w`,
+    width: 640,
+    height: 303,
     href: "https://www.oxygold.ai/",
     external: true,
   },
@@ -1784,6 +1786,14 @@ export default function CEOLandingPage({
 }: CEOLandingPageProps) {
   const writeToUsDialogRef = useRef<HTMLDialogElement>(null);
   const [ecosystemOpen, setEcosystemOpen] = useState(false);
+  const [showBelowFold, setShowBelowFold] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      React.startTransition(() => setShowBelowFold(true));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   // Smooth scroll to anchor on initial mount
   useEffect(() => {
@@ -1804,6 +1814,7 @@ export default function CEOLandingPage({
 
   // Instagram art and text reveal only once the section is visible.
   useEffect(() => {
+    if (!showBelowFold) return;
     const section = document.getElementById("instagram");
     if (
       !section ||
@@ -1825,11 +1836,12 @@ export default function CEOLandingPage({
       observer.disconnect();
       section.classList.remove("ig-motion-enabled", "ig-in-view");
     };
-  }, []);
+  }, [showBelowFold]);
 
   // A single observer handles staggered entrance motion without synchronous getBoundingClientRect reflows.
   // Elements remain visible when IntersectionObserver is unavailable.
   useEffect(() => {
+    if (!showBelowFold) return;
     const root = document.querySelector<HTMLElement>(".ceo-modern");
     if (
       !root ||
@@ -1888,7 +1900,7 @@ export default function CEOLandingPage({
         el.style.removeProperty("--motion-delay");
       });
     };
-  }, []);
+  }, [showBelowFold]);
 
   return (
     <div className="ceo-page ceo-modern min-h-screen overflow-x-clip text-[#171525] selection:bg-[#f6c2ae] selection:text-[#211b67]">
@@ -2192,6 +2204,8 @@ export default function CEOLandingPage({
             </div>
           </div>
         </section>
+        {showBelowFold && (
+          <>
         {/* =====================================================
             OXY COMPANY LOGOS (Scrolling Marquee)
         ===================================================== */}
@@ -2792,10 +2806,13 @@ export default function CEOLandingPage({
             </div>
           </div>
         </section>
+          </>
+        )}
       </main>
       {/* =====================================================
           FOOTER
       ===================================================== */}
+      {showBelowFold && (
       <footer className="border-t border-white/[0.12] bg-transparent py-8 text-white">
         <div className="tvrk-container mx-auto space-y-5 text-center">
           <nav aria-label="OXY Ecosystem and Platform Links">
@@ -2918,6 +2935,7 @@ export default function CEOLandingPage({
           </div>
         </div>
       </footer>
+      )}
       <FloatingSupportWidget
         onWriteToUs={() => writeToUsDialogRef.current?.showModal()}
       />
