@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import "./header.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk-210.webp";
-import HEADER_LOGO_WHITE from "./assets/opt/tv-white-210.webp";
+import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk.webp";
+import HEADER_LOGO_WHITE from "./assets/opt/logo-tvrk white.webp";
 
 type InitiativeHeaderProps = {
   active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival";
@@ -480,8 +480,7 @@ export default function InitiativeHeader({
 
           {/* Desktop Navigation */}
           <nav className="tvrk-desktop-nav" aria-label="Main navigation">
-            {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
-            <a
+             <a
               href="/wearehiring"
               onClick={(e) => handleNavClick(e, "/wearehiring")}
               className="tvrk-hiring-btn"
@@ -489,6 +488,8 @@ export default function InitiativeHeader({
             >
               <span>We Are Hiring</span>
             </a>
+            {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
+           
             {renderNavLink({ href: "/#vision", current: isHome && activeSection === "vision", children: "Vision" })}
             {renderNavLink({ href: "/#4p-models", current: isHome && activeSection === "4p-models", children: "4P Models" })}
 
@@ -569,8 +570,7 @@ export default function InitiativeHeader({
             className="tvrk-mobile-nav"
             aria-label="Mobile navigation"
           >
-            {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
-          <a
+             <a
               href="/wearehiring"
               onClick={(e) => handleNavClick(e, "/wearehiring")}
               className="tvrk-hiring-btn"
@@ -578,6 +578,8 @@ export default function InitiativeHeader({
             >
               <span>We Are Hiring</span>
             </a>
+            {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
+         
             {renderNavLink({ href: "/#vision", current: isHome && activeSection === "vision", children: "Vision" })}
             {renderNavLink({ href: "/#4p-models", current: isHome && activeSection === "4p-models", children: "4P Models" })}
 

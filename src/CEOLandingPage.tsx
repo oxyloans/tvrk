@@ -1318,20 +1318,20 @@ function LoansHeroCard() {
       <div className={HERO_CARD_CLASS}>
 
         <div className="relative flex flex-1 flex-col">
-          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_100%] px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lhc-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3.5px] sm:text-[10px] sm:tracking-[.09em]">
+          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_100%] px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lhc-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
             <span
               aria-hidden="true"
-              className="h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+              className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
             />
             Our Primary Business
           </span>
 
-          <h2 className="mt-1.5 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lhc-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[2rem] xl:text-[2.2rem]">
+          <h2 className="mt-1.5 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lhc-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[1.65rem] xl:text-[1.85rem]">
             Loans
           </h2>
 
-          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-base font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[1.08rem] xl:text-[1.15rem]">
-            <span className="text-[.76em] font-bold text-white/[.72]">From</span>
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-['Sora','Segoe_UI',Arial,sans-serif] text-[0.875rem] font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[0.95rem] xl:text-[1rem]">
+            <span className="text-[.78em] font-bold text-white/[.72]">From</span>
             <span className="whitespace-nowrap text-[#c9b6ff]">
               <span
                 aria-label="Rupees"
@@ -1341,7 +1341,7 @@ function LoansHeroCard() {
               </span>
               5,000
             </span>{" "}
-            <span className="text-[.66em]">to</span>
+            <span className="text-[.7em]">to</span>
             <span className="whitespace-nowrap text-[#c9b6ff]">
               <span
                 aria-label="Rupees"
@@ -1354,18 +1354,18 @@ function LoansHeroCard() {
           </p>
 
           {/* Actions — button, with the explore link neatly under it */}
-          <div className="mt-auto flex flex-col items-start gap-3 pt-4 max-sm:items-stretch">
-            <div className="relative w-full sm:w-[230px]">
+          <div className="mt-auto flex flex-col items-start gap-2.5 pt-3 max-sm:items-stretch">
+            <div className="relative w-full sm:w-[195px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[10px] animate-[lhc-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+                className="pointer-events-none absolute inset-0 rounded-[9px] animate-[lhc-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
               />
               <a
                 href={LOAN_APPLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Apply now for loans from ₹5,000 to ₹5,000 Crore (opens in a new tab)"
-                className="relative flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#a8f0d2] px-5 py-2.5 text-[13px] font-extrabold text-[#0b3d2c] no-underline shadow-[0_4px_0_#6fcfa9,0_10px_22px_rgba(8,4,30,.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_0_#6fcfa9,0_14px_26px_rgba(8,4,30,.45)] active:translate-y-[3px] active:shadow-[0_1px_0_#6fcfa9,0_4px_10px_rgba(8,4,30,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
+                className="relative flex min-h-[36px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] bg-[#a8f0d2] px-4 py-2 text-[12px] font-extrabold text-[#0b3d2c] no-underline shadow-[0_3px_0_#6fcfa9,0_8px_18px_rgba(8,4,30,.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_5px_0_#6fcfa9,0_12px_22px_rgba(8,4,30,.42)] active:translate-y-[2px] active:shadow-[0_1px_0_#6fcfa9,0_4px_10px_rgba(8,4,30,.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[38px] [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
               >
                 Apply Now <ArrowUpRight />
               </a>
@@ -1378,11 +1378,11 @@ function LoansHeroCard() {
                 setEcosystemOpen(true);
               }}
               aria-label="Open the OXY Global Ecosystem presentation"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[12px] font-semibold leading-none text-[#c9b6ff] underline decoration-[#c9b6ff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9b6ff] max-sm:self-center"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[11px] font-semibold leading-none text-[#c9b6ff] underline decoration-[#c9b6ff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9b6ff] sm:text-[11.5px] max-sm:self-center"
             >
               <span
                 aria-hidden="true"
-                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-extrabold leading-none no-underline"
+                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[8.5px] font-extrabold leading-none no-underline"
               >
                 i
               </span>
@@ -1421,36 +1421,36 @@ function LendersInvestorsHeroCard() {
       <div className={HERO_CARD_CLASS}>
 
         <div className="relative flex flex-1 flex-col">
-          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#c9b6ff,#89e8ff,#ff9ecd,#c9b6ff)] bg-[length:300%_100%] px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(137,232,255,.35),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lic-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3.5px] sm:text-[10px] sm:tracking-[.09em]">
+          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#c9b6ff,#89e8ff,#ff9ecd,#c9b6ff)] bg-[length:300%_100%] px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(137,232,255,.35),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lic-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
             <span
               aria-hidden="true"
-              className="h-[5.5px] w-[5.5px] shrink-0 rounded-full bg-[#1d1550] animate-[lic-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+              className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lic-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
             />
             Our Investment Business
           </span>
 
-          <h2 className="mt-1.5 block whitespace-nowrap bg-[linear-gradient(100deg,#c9b6ff_0%,#ffffff_48%,#89e8ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.75rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lic-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[2rem] xl:text-[2.2rem]">
+          <h2 className="mt-1.5 block whitespace-nowrap bg-[linear-gradient(100deg,#c9b6ff_0%,#ffffff_48%,#89e8ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lic-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[1.65rem] xl:text-[1.85rem]">
             Lend / Invest
           </h2>
 
           {/* Returns */}
-          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-base font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[1.08rem] xl:text-[1.15rem]">
-            <span className="text-[.76em] font-bold text-white/[.72]">
+          <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-['Sora','Segoe_UI',Arial,sans-serif] text-[0.875rem] font-extrabold leading-tight tracking-[-.02em] text-white/[.88] sm:text-[0.95rem] xl:text-[1rem]">
+            <span className="text-[.78em] font-bold text-white/[.72]">
               Earn up to
             </span>
             <span className="whitespace-nowrap text-[#89e8ff]">
               1.75%{" "}
-              <span className="text-[.66em] text-white/[.72]">monthly</span>
+              <span className="text-[.7em] text-white/[.72]">monthly</span>
             </span>
-            <span className="text-[.66em] text-white/40">•</span>
+            <span className="text-[.7em] text-white/40">•</span>
             <span className="whitespace-nowrap text-[#c9b6ff]">
               24%{" "}
-              <span className="text-[.66em] text-white/[.72]">yearly</span>
+              <span className="text-[.7em] text-white/[.72]">yearly</span>
             </span>
           </p>
 
           {/* Range */}
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 font-['Sora','Segoe_UI',Arial,sans-serif] text-[.8rem] font-extrabold text-white/[.72] sm:text-[.85rem]">
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 font-['Sora','Segoe_UI',Arial,sans-serif] text-[.75rem] font-extrabold text-white/[.72] sm:text-[.8rem]">
             From
             <span className="whitespace-nowrap text-white">&#8377;500</span>
             to
@@ -1458,18 +1458,18 @@ function LendersInvestorsHeroCard() {
           </p>
 
           {/* Actions — button, with the explore link neatly under it */}
-          <div className="mt-auto flex flex-col items-start gap-3 pt-4 max-sm:items-stretch">
-            <div className="relative w-full sm:w-[230px]">
+          <div className="mt-auto flex flex-col items-start gap-2.5 pt-3 max-sm:items-stretch">
+            <div className="relative w-full sm:w-[195px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[10px] animate-[lic-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+                className="pointer-events-none absolute inset-0 rounded-[9px] animate-[lic-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
               />
               <a
                 href={LENDER_REGISTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Start lending or investing from ₹500 to ₹500 Crore (opens in a new tab)"
-                className="relative flex min-h-[42px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#c9b6ff] px-5 py-2.5 text-[13px] font-extrabold text-[#1d1550] no-underline shadow-[0_4px_0_#9b84e8,0_10px_22px_rgba(8,4,30,.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_0_#9b84e8,0_14px_26px_rgba(8,4,30,.45)] active:translate-y-[3px] active:shadow-[0_1px_0_#9b84e8,0_4px_10px_rgba(8,4,30,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
+                className="relative flex min-h-[36px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] bg-[#c9b6ff] px-4 py-2 text-[12px] font-extrabold text-[#1d1550] no-underline shadow-[0_3px_0_#9b84e8,0_8px_18px_rgba(8,4,30,.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_5px_0_#9b84e8,0_12px_22px_rgba(8,4,30,.42)] active:translate-y-[2px] active:shadow-[0_1px_0_#9b84e8,0_4px_10px_rgba(8,4,30,.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[38px] [&_svg]:h-3.5 [&_svg]:w-3.5 [&_svg]:shrink-0"
               >
                 Start Lend / Invest <ArrowUpRight />
               </a>
@@ -1482,11 +1482,11 @@ function LendersInvestorsHeroCard() {
                 setOptionsOpen(true);
               }}
               aria-label="Open lender and investor types"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[12px] font-semibold leading-none text-[#a9ecff] underline decoration-[#a9ecff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a9ecff] max-sm:self-center"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border-0 bg-transparent p-0 pl-0.5 text-[11px] font-semibold leading-none text-[#a9ecff] underline decoration-[#a9ecff]/60 underline-offset-[3px] shadow-none transition-colors duration-200 hover:text-white hover:decoration-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a9ecff] sm:text-[11.5px] max-sm:self-center"
             >
               <span
                 aria-hidden="true"
-                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-extrabold leading-none no-underline"
+                className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[8.5px] font-extrabold leading-none no-underline"
               >
                 i
               </span>
@@ -1573,34 +1573,34 @@ function LendersInvestorsStripCard() {
   return (
     <>
       <div className="h-full rounded-[18px] bg-[linear-gradient(135deg,#bda8ff,#8ae9dd)] p-[2px] shadow-[0_10px_28px_rgba(8,4,40,.22)]">
-        <div className="relative flex h-full min-h-[176px] flex-col overflow-hidden rounded-[16px] bg-[#17105b] px-4 py-3.5 text-white">
+        <div className="relative flex h-full min-h-[152px] flex-col overflow-hidden rounded-[16px] bg-[#17105b] px-3.5 py-3 text-white sm:px-4 sm:py-3.5">
 
-          <span className="relative inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(100deg,#c9b6ff,#8ae9dd)] px-3 py-1 text-[9px] font-black uppercase tracking-[.065em] text-[#21155f] shadow-[0_5px_16px_rgba(189,168,255,.2)]">
+          <span className="relative inline-flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full bg-[linear-gradient(100deg,#c9b6ff,#8ae9dd)] px-2.5 py-0.5 text-[8.5px] font-black uppercase tracking-[.065em] text-[#21155f] shadow-[0_5px_16px_rgba(189,168,255,.2)] sm:gap-2 sm:px-3 sm:py-1 sm:text-[9px]">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#2b1883]" />
             Our Investment Business
           </span>
 
-          <div className="relative mt-3 flex min-w-0 items-center gap-3">
-            <h2 className="shrink-0 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.32rem] font-black leading-none tracking-[-.045em] text-white 2xl:text-[1.55rem]">
+          <div className="relative mt-2.5 flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
+            <h2 className="shrink-0 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.08rem] font-black leading-none tracking-[-.045em] text-white sm:text-[1.2rem] 2xl:text-[1.35rem]">
               Lend / Invest
             </h2>
-            <span aria-hidden="true" className="h-12 w-px shrink-0 bg-white/65" />
+            <span aria-hidden="true" className="hidden h-9 w-px shrink-0 bg-white/65 sm:block" />
             <a
               href={LENDER_REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Start lending or investing (opens in a new tab)"
-              className="flex min-h-11 min-w-0 flex-1 cursor-default items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#bda8ff] p-0 text-[14px] font-black text-[#21155f] no-underline shadow-[0_4px_0_#8f78dc] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:text-[15px]"
+              className="flex min-h-[34px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[#bda8ff] px-2.5 py-1.5 text-[11.5px] font-black text-[#21155f] no-underline shadow-[0_3px_0_#8f78dc] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-[38px] sm:rounded-xl sm:text-[12.5px] 2xl:text-[13.5px]"
             >
-              Start Lend / Invest <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              Start Lend / Invest <ArrowUpRight className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
             </a>
           </div>
 
-          <p className="relative mt-2.5 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[.67rem] font-black text-[#8ae9dd] 2xl:text-xs">
+          <p className="relative mt-2 font-['Sora','Segoe_UI',Arial,sans-serif] text-[10.5px] font-black text-[#8ae9dd] sm:whitespace-nowrap sm:text-[.67rem] 2xl:text-xs">
             Earn up to 1.75% monthly <span className="text-white/50">•</span>{" "}
             24% yearly
           </p>
-          <p className="relative mt-1 whitespace-nowrap font-['Sora','Segoe_UI',Arial,sans-serif] text-[.72rem] font-extrabold text-white/85 2xl:text-[.8rem]">
+          <p className="relative mt-1 font-['Sora','Segoe_UI',Arial,sans-serif] text-[11px] font-extrabold text-white/85 sm:whitespace-nowrap sm:text-[.72rem] 2xl:text-[.8rem]">
             Start from ₹500 to ₹500 Crore
           </p>
 
@@ -1608,11 +1608,10 @@ function LendersInvestorsStripCard() {
             type="button"
             onClick={() => setOptionsOpen(true)}
             aria-label="Explore lender and investor types"
-            style={{ cursor: "pointer" }}
-            className="relative mt-auto inline-flex items-center justify-center gap-2 self-center border-0 bg-transparent pt-1.5 text-[8px] font-semibold leading-none text-[#d7ceff] underline decoration-[#d7ceff]/70 underline-offset-[3px] transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white 2xl:text-[9px]"
+            className="relative mt-auto inline-flex cursor-pointer items-center justify-center gap-1.5 self-center border-0 bg-transparent pt-2 text-[10.5px] font-semibold leading-none text-[#d7ceff] underline decoration-[#d7ceff]/70 underline-offset-[3px] transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[11px]"
           >
-            <span aria-hidden="true" className="grid h-4 w-4 shrink-0 place-items-center rounded-full border border-current font-serif text-[9px] font-black no-underline">i</span>
-            <span style={{ fontSize: "11px" }}>Explore Lenders &amp; Investors</span>
+            <span aria-hidden="true" className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-current font-serif text-[8.5px] font-black no-underline">i</span>
+            <span>Explore Lenders &amp; Investors</span>
           </button>
         </div>
       </div>
@@ -2014,7 +2013,7 @@ export default function CEOLandingPage({
               </p>
               <h1
                 id="hero-heading"
-                className="ceo-gradient-heading hero-journey-gradient font-display mt-3.5 max-w-[760px] text-[clamp(2rem,4.5vw,4.2rem)] font-extrabold leading-[0.96] tracking-[-0.05em] sm:mt-4 sm:text-[clamp(2.5rem,4vw,3.6rem)] lg:mt-3"
+                className="ceo-gradient-heading hero-journey-gradient font-display mt-3.5 max-w-[760px] text-[clamp(1.875rem,4.5vw,4.075rem)] font-extrabold leading-[0.96] tracking-[-0.05em] sm:mt-4 sm:text-[clamp(2.375rem,4vw,3.475rem)] lg:mt-3"
               >
                 <span className="block">Every Journey.</span>
                 <span className="mt-1 block sm:mt-1.5">One AI Partner.</span>
