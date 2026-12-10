@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import "./header.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk.webp";
-import HEADER_LOGO_WHITE from "./assets/opt/logo-tvrk white.webp";
+import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk (1).webp";
+import HEADER_LOGO_WHITE from "./assets/opt/logo-tvrk white (1).webp";
 
 type InitiativeHeaderProps = {
   active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival";
