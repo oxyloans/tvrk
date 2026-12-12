@@ -125,22 +125,54 @@ function ScrollButtons({ onPrev, onNext, dark = false }: { onPrev: () => void; o
 }
 
 function VideoPlayer({ video, title, compact = false, dark = false }: { video: VideoItem; title: string; compact?: boolean; dark?: boolean }) {
+  const [started, setStarted] = useState(false);
+
   return (
     <div
       className={`mx-auto w-full overflow-hidden rounded-[18px] border bg-black shadow-[0_16px_46px_rgba(15,23,42,.12)] sm:rounded-[22px] ${
         compact ? "max-w-[720px]" : "max-w-[820px]"
       } ${dark ? "border-white/10" : "border-slate-200"}`}
     >
-      <div className="aspect-video w-full">
-        <iframe
-          key={video.id}
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
-          title={title}
-          className="h-full w-full"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-        />
+      <div className="relative aspect-video w-full">
+        {started ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0&autoplay=1`}
+            title={title}
+            width={1280}
+            height={720}
+            className="absolute inset-0 block h-full w-full"
+            loading="eager"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            aria-label={`Play ${title}`}
+            className="absolute inset-0 grid h-full w-full cursor-pointer place-items-center overflow-hidden bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#51B85B]"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+              alt=""
+              width={480}
+              height={360}
+              loading={compact ? "lazy" : "eager"}
+              fetchPriority={compact ? "auto" : "high"}
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute inset-0 grid place-items-center bg-slate-950/25">
+              <span className="flex flex-col items-center gap-2">
+                <PlayIcon />
+                <span className="rounded-full bg-slate-950/75 px-3 py-1 text-xs font-bold text-white">
+                  Play video
+                </span>
+              </span>
+            </span>
+          </button>
+        )}
       </div>
     </div>
   );
@@ -334,25 +366,43 @@ export default function BridgitalNationPage() {
         /* Local responsive container so this page keeps its side spacing even when loaded directly. */
         .bridgital-page .tvrk-container {
           box-sizing: border-box;
-          width: calc(100% - 24px) !important;
-          max-width: 1720px !important;
+          width: calc(100% - 32px) !important;
+          max-width: 1280px !important;
           margin-left: auto !important;
           margin-right: auto !important;
           min-width: 0;
         }
         .bridgital-page .tvrk-container > * { min-width: 0; }
 
-        @media (min-width: 480px) {
-          .bridgital-page .tvrk-container { width: calc(100% - 32px) !important; }
+        @media (max-width: 479px) {
+          .bridgital-page .tvrk-container { max-width: 390px !important; }
         }
-        @media (min-width: 640px) {
+        @media (min-width: 480px) and (max-width: 639px) {
           .bridgital-page .tvrk-container { width: calc(100% - 48px) !important; }
         }
-        @media (min-width: 1024px) {
+        @media (min-width: 640px) and (max-width: 767px) {
+          .bridgital-page .tvrk-container { width: calc(100% - 64px) !important; }
+        }
+        @media (min-width: 768px) and (max-width: 991px) {
+          .bridgital-page .tvrk-container { width: calc(100% - 80px) !important; }
+        }
+        @media (min-width: 992px) {
           .bridgital-page .tvrk-container { width: calc(100% - 64px) !important; }
         }
         @media (min-width: 1280px) {
           .bridgital-page .tvrk-container { width: calc(100% - 96px) !important; }
+          .bridgital-page main > section:first-child {
+            display: flex;
+            min-height: 600px;
+            align-items: center;
+          }
+        }
+        @media (min-width: 1600px) {
+          .bridgital-page .tvrk-container {
+            max-width: 1600px !important;
+            width: calc(100% - 80px) !important;
+          }
+          .bridgital-page main > section:first-child { min-height: 700px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -365,8 +415,8 @@ export default function BridgitalNationPage() {
       <main>
         {/* INTRO + FEATURED VIDEO */}
         <section className="border-b border-slate-100 bg-[radial-gradient(circle_at_8%_8%,rgba(81,184,91,.10),transparent_25%),radial-gradient(circle_at_90%_10%,rgba(59,130,196,.12),transparent_27%),linear-gradient(180deg,#f9fcfe_0%,#ffffff_100%)]">
-          <div className="mx-auto tvrk-container py-7 sm:py-9 lg:py-11">
-            <div className="grid items-center gap-7 md:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] lg:gap-10">
+          <div className="mx-auto tvrk-container py-8 sm:py-10 min-[992px]:py-12 min-[1280px]:py-14">
+            <div className="grid items-center gap-8 min-[992px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[992px]:gap-6 min-[1280px]:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] min-[1280px]:gap-8">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#3B82C4]/15 bg-white px-3.5 py-2 shadow-sm">
                   <span className="h-2 w-2 rounded-full bg-[#51B85B]" />
@@ -388,9 +438,10 @@ export default function BridgitalNationPage() {
                       key={item}
                       type="button"
                       onClick={() => changeLanguage(item)}
+                      aria-pressed={language === item}
                       className={`rounded-xl px-3 py-2.5 text-sm font-extrabold transition ${
                         language === item ? "bg-[#2f77b7] text-white shadow-sm" : "text-[#3478ad] hover:bg-[#f3f8fc]"
-                      }`}
+                      } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82C4] focus-visible:ring-offset-2`}
                     >
                       {item} ({introductionVideos[item].length})
                     </button>
@@ -399,10 +450,10 @@ export default function BridgitalNationPage() {
               </div>
 
               <div className="min-w-0">
-                <VideoPlayer video={selectedIntro} title={`Bridgital Nation ${language} ${selectedIntro.label}`} />
+                <VideoPlayer key={selectedIntro.id} video={selectedIntro} title={`Bridgital Nation ${language} ${selectedIntro.label}`} />
                 <div className="mx-auto mt-3 flex max-w-[820px] items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[9px] font-black uppercase tracking-[0.17em] text-[#51B85B]">Now playing</p>
+                    <p className="text-[9px] font-black uppercase tracking-[0.17em] text-[#51B85B]">Selected introduction</p>
                     <p className="mt-1 truncate text-sm font-black text-slate-950 sm:text-base">
                       {language} · {selectedIntro.label}
                     </p>
@@ -458,7 +509,7 @@ export default function BridgitalNationPage() {
                   </p>
                 </div>
 
-                <VideoPlayer video={selectedLeader} title={`Bridgital Nation ${selectedLeader.label}`} compact dark />
+                <VideoPlayer key={selectedLeader.id} video={selectedLeader} title={`Bridgital Nation ${selectedLeader.label}`} compact dark />
                 <div className="mx-auto mt-3 flex max-w-[720px] items-center justify-between gap-3">
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-[0.17em] text-[#8be091]">Selected video</p>

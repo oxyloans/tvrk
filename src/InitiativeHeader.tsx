@@ -480,14 +480,6 @@ export default function InitiativeHeader({
 
           {/* Desktop Navigation */}
           <nav className="tvrk-desktop-nav" aria-label="Main navigation">
-             <a
-              href="/wearehiring"
-              onClick={(e) => handleNavClick(e, "/wearehiring")}
-              className="tvrk-hiring-btn"
-              aria-current={active === "hiring" || location.pathname === "/wearehiring" || location.pathname === "/hiring" ? "page" : undefined}
-            >
-              <span>We Are Hiring</span>
-            </a>
             {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
            
             {renderNavLink({ href: "/#vision", current: isHome && activeSection === "vision", children: "Vision" })}
@@ -570,14 +562,6 @@ export default function InitiativeHeader({
             className="tvrk-mobile-nav"
             aria-label="Mobile navigation"
           >
-             <a
-              href="/wearehiring"
-              onClick={(e) => handleNavClick(e, "/wearehiring")}
-              className="tvrk-hiring-btn"
-              aria-current={active === "hiring" || location.pathname === "/wearehiring" || location.pathname === "/hiring" ? "page" : undefined}
-            >
-              <span>We Are Hiring</span>
-            </a>
             {renderNavLink({ href: "/#about", current: isHome && activeSection === "about", children: "Home" })}
          
             {renderNavLink({ href: "/#vision", current: isHome && activeSection === "vision", children: "Vision" })}

@@ -255,12 +255,12 @@ const OPPORTUNITY_CARDS = [
   },
   {
     name: "We Are Hiring",
-    image: hiringCard640,
-    srcSet: `${hiringCard480} 480w, ${hiringCard640} 640w`,
+    image:"https://i.ibb.co/Ld8Y7SgH/hiring1.png",
+    srcSet: "https://i.ibb.co/Ld8Y7SgH/hiring1.png 480w, https://i.ibb.co/Ld8Y7SgH/hiring1.png 640w",
     width: 640,
     height: 303,
-    href: "https://www.askoxy.ai/main/askoxyjobs",
-    external: true,
+    href: "/wearehiring",
+    external: false,
   },
   {
     name: "Buy 5 Grams. Win 5 Grams",
@@ -613,23 +613,6 @@ function PhoneCallIcon({ className = "h-4 w-4" }: { className?: string }) {
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
       <path d="M14.05 2a9 9 0 0 1 8 7.94" />
       <path d="M14.05 6A5 5 0 0 1 18 10" />
-    </svg>
-  );
-}
-function HeadsetIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
-      <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
     </svg>
   );
 }
@@ -1738,9 +1721,11 @@ function FloatingSupportWidget({ onWriteToUs }: FloatingSupportWidgetProps) {
         {!open && (
           <span
             aria-hidden="true"
-            className="pointer-events-none hidden translate-x-1 select-none rounded-full border border-white/20 bg-[#181140]/92 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 shadow-lg backdrop-blur-md transition-[transform,opacity] duration-200 group-hover/fab:translate-x-0 group-hover/fab:opacity-100 group-focus-within/fab:translate-x-0 group-focus-within/fab:opacity-100 sm:inline-block"
+            className="pointer-events-none hidden translate-x-1 select-none rounded-full border border-violet-100 bg-white px-3 py-1.5 text-[11px] font-semibold opacity-0 shadow-lg transition-[transform,opacity] duration-200 group-hover/fab:translate-x-0 group-hover/fab:opacity-100 group-focus-within/fab:translate-x-0 group-focus-within/fab:opacity-100 sm:inline-block"
           >
-            Need help? 24/7 Support
+            <span className="bg-gradient-to-r from-[#2a1d70] via-[#452ea1] to-[#653ec4] bg-clip-text text-transparent">
+              Need help? 24/7 Support
+            </span>
           </span>
         )}
         <button
@@ -1752,20 +1737,28 @@ function FloatingSupportWidget({ onWriteToUs }: FloatingSupportWidgetProps) {
           aria-label={
             open ? "Close quick support options" : "Open quick support options"
           }
-          className={`relative grid h-12 w-12 cursor-pointer place-items-center rounded-full border shadow-[0_12px_28px_rgba(16,10,52,0.42)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-[52px] sm:w-[52px] ${
-            open
-              ? "border-white/30 bg-[#241b67] text-white"
-              : "border-[#ffd8b5]/55 bg-gradient-to-br from-[#2a1d70] via-[#452ea1] to-[#653ec4] text-[#ffd8b5]"
-          }`}
+          className="relative grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-violet-100 bg-white shadow-[0_8px_22px_rgba(16,10,52,0.24)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-[52px] sm:w-[52px]"
         >
           {open ? (
-            <CloseIcon className="h-5 w-5" />
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#2a1d70] via-[#452ea1] to-[#653ec4] text-white">
+              <CloseIcon className="h-4 w-4" />
+            </span>
           ) : (
+            <img
+              src="https://www.oxyglobal.tech/assets/toll-free-icon-CgVB15Mt.webp"
+              alt=""
+              aria-hidden="true"
+              width={32}
+              height={32}
+              decoding="async"
+              className="h-[30px] w-[30px] object-contain sm:h-8 sm:w-8"
+            />
+          )}
+          {!open && (
             <>
-              <HeadsetIcon className="h-5 w-5" />
               <span
                 aria-hidden="true"
-                className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#2a1d70]"
+                className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white"
               />
             </>
           )}
@@ -2935,6 +2928,22 @@ export default function CEOLandingPage({
         </div>
       </footer>
       )}
+      <a
+        href="/wearehiring"
+        aria-label="Explore career opportunities at TVRadhakrishna"
+        title="We're hiring"
+        className={`${focus} fixed bottom-5 left-4 z-40 block w-32 transition-transform duration-200 hover:-translate-y-0.5 sm:bottom-6 sm:left-6 sm:w-48`}
+      >
+        <img
+          // src="https://i.ibb.co/DP2C9ZNm/We-Are-Hiring-AI-Banner.png"
+          src="https://i.ibb.co/Gv6jvtnd/hiring-banner-640x238.png"
+          alt="We're hiring — explore open positions"
+          width={640}
+          height={238}
+          decoding="async"
+          className="block h-auto w-full"
+        />
+      </a>
       <FloatingSupportWidget
         onWriteToUs={() => writeToUsDialogRef.current?.showModal()}
       />

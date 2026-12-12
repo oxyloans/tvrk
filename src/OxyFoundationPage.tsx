@@ -14,24 +14,83 @@ const BRAND_BLUE = "#2563A6";
 const BRAND_GREEN = "#1F7A29";
 
 type VideoLanguage = "English" | "Telugu";
+type FoundationVideo = {
+  id: string;
+  label: string;
+  title: string;
+  embed: string;
+};
 
 type IconProps = { className?: string };
 
-const videos: Record<
-  VideoLanguage,
-  { label: string; title: string; embed: string }
-> = {
+const videos: Record<VideoLanguage, FoundationVideo> = {
   English: {
+    id: "5VHO28o0-0I",
     label: "English",
     title: "Know more about climate disaster — English",
-    embed: "https://www.youtube.com/embed/5VHO28o0-0I?start=65&rel=0",
+    embed: "https://www.youtube-nocookie.com/embed/5VHO28o0-0I?start=65&rel=0",
   },
   Telugu: {
+    id: "uHl9x79ZBMg",
     label: "Telugu",
     title: "Know more about climate disaster — Telugu",
-    embed: "https://www.youtube.com/embed/uHl9x79ZBMg?rel=0",
+    embed: "https://www.youtube-nocookie.com/embed/uHl9x79ZBMg?rel=0",
   },
 };
+
+function FoundationVideoPlayer({ video }: { video: FoundationVideo }) {
+  const [started, setStarted] = useState(false);
+
+  return (
+    <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-black shadow-[0_22px_68px_rgba(15,23,42,.14)] sm:rounded-[28px]">
+      <div className="relative aspect-video w-full">
+        {started ? (
+          <iframe
+            src={`${video.embed}&autoplay=1`}
+            title={video.title}
+            width={1280}
+            height={720}
+            className="absolute inset-0 block h-full w-full"
+            loading="eager"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setStarted(true)}
+            aria-label={`Play ${video.title}`}
+            className="absolute inset-0 grid h-full w-full cursor-pointer place-items-center overflow-hidden bg-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#2563A6]"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+              alt=""
+              width={480}
+              height={360}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="absolute inset-0 grid place-items-center bg-slate-950/25">
+              <span className="flex flex-col items-center gap-2">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-[#2563A6] shadow-lg transition-transform hover:scale-105">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-6 w-6" aria-hidden="true">
+                    <path d="M8.5 5.7v12.6L18.7 12 8.5 5.7Z" />
+                  </svg>
+                </span>
+                <span className="rounded-full bg-slate-950/75 px-3 py-1 text-xs font-bold text-white">
+                  Play climate video
+                </span>
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const FOUNDATION_IMAGES = {
   donation: foundationDonationImg,
@@ -544,25 +603,43 @@ export default function OxyFoundationPage() {
         /* Local responsive container so this page keeps its side spacing even when loaded directly. */
         .oxy-foundation .tvrk-container {
           box-sizing: border-box;
-          width: calc(100% - 24px) !important;
-          max-width: 1720px !important;
+          width: calc(100% - 32px) !important;
+          max-width: 1280px !important;
           margin-left: auto !important;
           margin-right: auto !important;
           min-width: 0;
         }
         .oxy-foundation .tvrk-container > * { min-width: 0; }
 
-        @media (min-width: 480px) {
-          .oxy-foundation .tvrk-container { width: calc(100% - 32px) !important; }
+        @media (max-width: 479px) {
+          .oxy-foundation .tvrk-container { max-width: 390px !important; }
         }
-        @media (min-width: 640px) {
+        @media (min-width: 480px) and (max-width: 639px) {
           .oxy-foundation .tvrk-container { width: calc(100% - 48px) !important; }
         }
-        @media (min-width: 1024px) {
+        @media (min-width: 640px) and (max-width: 767px) {
+          .oxy-foundation .tvrk-container { width: calc(100% - 64px) !important; }
+        }
+        @media (min-width: 768px) and (max-width: 991px) {
+          .oxy-foundation .tvrk-container { width: calc(100% - 80px) !important; }
+        }
+        @media (min-width: 992px) {
           .oxy-foundation .tvrk-container { width: calc(100% - 64px) !important; }
         }
         @media (min-width: 1280px) {
           .oxy-foundation .tvrk-container { width: calc(100% - 96px) !important; }
+          .oxy-foundation main > section:first-child {
+            display: flex;
+            min-height: 600px;
+            align-items: center;
+          }
+        }
+        @media (min-width: 1600px) {
+          .oxy-foundation .tvrk-container {
+            max-width: 1600px !important;
+            width: calc(100% - 80px) !important;
+          }
+          .oxy-foundation main > section:first-child { min-height: 700px; }
         }
         .oxy-foundation main article {
           background-image: linear-gradient(135deg,rgba(255,255,255,.96),rgba(242,248,252,.6) 65%,rgba(239,249,241,.65));
@@ -593,8 +670,8 @@ export default function OxyFoundationPage() {
       `}</style>
       <main>
         <section className="overflow-hidden border-b border-slate-100 bg-[radial-gradient(circle_at_0%_0%,rgba(81,184,91,.12),transparent_30%),radial-gradient(circle_at_100%_0%,rgba(59,130,196,.16),transparent_34%),linear-gradient(180deg,#f9fcff_0%,#ffffff_100%)]">
-          <div className="mx-auto tvrk-container py-9 sm:py-12 lg:py-14">
-            <div className="grid items-center gap-8 md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:gap-8">
+          <div className="mx-auto tvrk-container py-8 sm:py-10 min-[992px]:py-12 min-[1280px]:py-14">
+            <div className="grid items-center gap-8 min-[992px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[992px]:gap-6 min-[1280px]:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] min-[1280px]:gap-8">
               <div>
                 <OxyFoundationWordmark className="text-2xl sm:text-3xl" />
                 <h1 className="mt-4 max-w-xl text-3xl font-black leading-[1.02] tracking-[-0.045em] text-slate-950 sm:text-4xl lg:text-[3.3rem]">
@@ -628,19 +705,7 @@ export default function OxyFoundationPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-[22px] border border-slate-200 bg-black shadow-[0_22px_68px_rgba(15,23,42,.14)] sm:rounded-[28px]">
-                <div className="aspect-video w-full">
-                  <iframe
-                    key={language}
-                    src={activeVideo.embed}
-                    title={activeVideo.title}
-                    className="h-full w-full"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-              </div>
+              <FoundationVideoPlayer key={language} video={activeVideo} />
             </div>
           </div>
         </section>

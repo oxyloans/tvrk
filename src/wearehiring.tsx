@@ -8,16 +8,15 @@ import {
   FileCheck2,
   FileText,
   UserRound,
-  Phone,
-  PhoneCall,
-  MessageCircle,
   type LucideIcon,
 } from "lucide-react";
+import {
+  FaInstagram,
+  FaWhatsapp,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 import InitiativeHeader from "./InitiativeHeader";
-
-const TOLL_FREE_NUMBER = "04041897778";
-const TOLL_FREE_DISPLAY = "040 4189 7778";
-const TOLL_FREE_TEL = `tel:${TOLL_FREE_NUMBER}`;
 
 const URL = {
   site: "https://tvradhakrishna.com",
@@ -37,6 +36,8 @@ const URL = {
   whatsapp:
     "https://chat.whatsapp.com/GO99fD0qxawCgDY1QDhdxg?s=sw&p=a&mlu=4&ilr=4",
   instagram: "https://www.instagram.com/tvradhakrishna/",
+  x: "https://x.com/RadhakrishnaIND",
+  youtube: "https://www.youtube.com/@tvradhakrishna",
 } as const;
 
 type Step = {
@@ -45,6 +46,7 @@ type Step = {
   details: string[];
   icon: LucideIcon;
 };
+
 const steps: Step[] = [
   {
     title: "Create an account",
@@ -57,9 +59,9 @@ const steps: Step[] = [
     caption: "Find the right opportunity",
     icon: BriefcaseBusiness,
     details: [
-      "Open All Jobs",
-      "Select ASKOXY.AI from the company dropdown",
-      "Choose a role and review eligibility",
+      "Explore open positions at ASKOXY.AI",
+      "Browse available job roles",
+      "Review eligibility and job requirements",
     ],
   },
   {
@@ -93,6 +95,7 @@ const steps: Step[] = [
     ],
   },
 ];
+
 
 const focus =
   "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300/70 focus-visible:ring-offset-2";
@@ -166,7 +169,7 @@ export default function HiringPage() {
             `}</style>
             <div id="hiring-banner-frame">
               <img
-                src={walkinNov}
+                src="https://i.ibb.co/rR507JM7/walkin-nov-DDk533l3-2.png"
                 alt="Hiring Social Media Executive (Fresher) — walk-in November 28, D Side, Miyapur Metro, 10 AM to 6 PM"
                 width={841}
                 height={209}
@@ -237,130 +240,77 @@ export default function HiringPage() {
           </div>
         </section>
 
-        {/* CONTACT & SOCIAL HUB (WhatsApp, Instagram, and Toll-Free Support Helpline) */}
+        {/* CONTACT & SOCIAL HUB */}
         <section aria-labelledby="social-heading" className="pb-4 sm:pb-5">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2 sm:mb-5">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[.15em] text-violet-700">
                   Stay Connected
                 </p>
                 <h2
                   id="social-heading"
-                  className="mt-0.5 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl"
+                  className="mt-1 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl"
                 >
                   Reach Out &amp; Follow TVRadhakrishna
                 </h2>
               </div>
-              <p className="text-xs text-slate-500">
-                Official Helpline &amp; Community Channels
+              <p className="text-xs text-slate-500 sm:text-sm">
+                Official social &amp; community channels
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-              {/* TOLL FREE DIRECT CARD */}
-              <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-violet-100 bg-gradient-to-r from-[#faf8ff] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(49,27,95,.055)] transition-all hover:border-violet-200 hover:shadow-[0_8px_22px_rgba(49,27,95,.10)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-sm">
-                  <PhoneCall size={20} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.1em] text-violet-700">
-                    Toll Free Helpline
-                  </p>
-                  <h3 className="mt-0.5 font-mono text-[14px] font-extrabold text-slate-950 sm:text-[15px]">
-                    {TOLL_FREE_DISPLAY}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Call our advisory desk
-                  </p>
-                </div>
-                <a
-                  href={TOLL_FREE_TEL}
-                  aria-label={`Call ${TOLL_FREE_DISPLAY}`}
-                  className={`${focus} inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-3.5 text-[12px] font-bold text-white transition-opacity hover:opacity-90`}
-                >
-                  <Phone size={13} /> Call
-                </a>
-              </article>
-
-              {/* WHATSAPP CARD */}
-              <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#edfff4] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(8,108,60,.055)] transition-all hover:border-emerald-200 hover:shadow-[0_8px_22px_rgba(8,108,60,.10)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#16a765] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
-                  <MessageCircle size={22} strokeWidth={2} aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.1em] text-emerald-700">
-                    WhatsApp Community
-                  </p>
-                  <h3 className="mt-0.5 text-[14px] font-bold leading-5 text-slate-900 sm:text-[15px]">
-                    TVRadhakrishna Community
-                  </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Updates &amp; opportunities
-                  </p>
-                </div>
+            <div className="flex justify-center">
+              <nav
+                aria-label="TVRadhakrishna social channels"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_3px_12px_rgba(15,23,42,.055)] sm:gap-3 md:px-4"
+              >
                 <a
                   href={URL.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Join WhatsApp Community"
-                  className={`${focus} inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 text-[12px] font-bold text-white transition-colors hover:bg-emerald-700`}
+                  aria-label="Join the WhatsApp Community"
+                  title="WhatsApp Community"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#16a765] text-white transition-transform hover:scale-105 hover:bg-[#128c55]`}
                 >
-                  Join <ArrowUpRight size={15} aria-hidden="true" />
+                  <FaWhatsapp size={25} aria-hidden="true" />
                 </a>
-              </article>
-
-              {/* INSTAGRAM CARD */}
-              <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-pink-100 bg-gradient-to-r from-[#fff2f8] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(158,42,102,.055)] transition-all hover:border-pink-200 hover:shadow-[0_8px_22px_rgba(158,42,102,.10)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f7a438] via-[#e02f7b] to-[#783dc0] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle
-                      cx="17.5"
-                      cy="6.5"
-                      r="1"
-                      fill="currentColor"
-                      stroke="none"
-                    />
-                  </svg>
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.1em] text-pink-700">
-                    Instagram
-                  </p>
-                  <h3 className="mt-0.5 text-[14px] font-bold leading-5 text-slate-900 sm:text-[15px]">
-                    Follow TVRadhakrishna
-                  </h3>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    Reels, stories &amp; news
-                  </p>
-                </div>
                 <a
                   href={URL.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow TVRadhakrishna on Instagram"
-                  className={`${focus} inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-[#e0327f] to-[#8538b8] px-3 text-[12px] font-bold text-white transition-opacity hover:opacity-90`}
+                  title="Instagram"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f7a438] via-[#e02f7b] to-[#783dc0] text-white transition-transform hover:scale-105`}
                 >
-                  Follow <ArrowUpRight size={15} aria-hidden="true" />
+                  <FaInstagram size={24} aria-hidden="true" />
                 </a>
-              </article>
+                <a
+                  href={URL.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow TVRadhakrishna on X"
+                  title="X / Twitter"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-white transition-transform hover:scale-105 hover:bg-slate-800`}
+                >
+                  <FaXTwitter size={21} aria-hidden="true" />
+                </a>
+                <a
+                  href={URL.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit TVRadhakrishna on YouTube"
+                  title="YouTube"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white transition-transform hover:scale-105 hover:bg-red-700`}
+                >
+                  <FaYoutube size={25} aria-hidden="true" />
+                </a>
+              </nav>
             </div>
           </div>
         </section>
       </main>
       <footer className="border-t border-violet-100 bg-white px-4 py-5 text-center text-xs text-slate-500">
-        Every Journey. One Partner. ·{" "}
+        Every Journey. One AI Partner. ·{" "}
         <a
           href="https://tvradhakrishna.com"
           className="font-bold text-violet-700"

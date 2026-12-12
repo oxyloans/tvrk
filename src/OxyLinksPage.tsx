@@ -2,10 +2,16 @@ import React, { useState } from "react";
 import {
   ArrowUpRight, Bot, BriefcaseBusiness, CalendarDays, Check, CheckCircle2,
   ClipboardCheck, Clock3, ExternalLink, FileCheck2,
-  FileText, Handshake, Landmark, MapPin, MessageCircle, Scale, ShieldCheck,
+  FileText, Handshake, Landmark, MapPin, Scale, ShieldCheck,
   UserRound, Video, Wallet, Phone, PhoneCall,
   Globe, Sparkles, Building2, Coins, Cpu, Shield, Apple, Smartphone, type LucideIcon,
 } from "lucide-react";
+import {
+  FaInstagram,
+  FaWhatsapp,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 import InitiativeHeader from "./InitiativeHeader";
 import oxyloansLogo from "./assets/opt/l2-oxyloans.webp";
 import askoxyLogo from "./assets/opt/askoxy.webp";
@@ -35,6 +41,8 @@ const URL = {
   interviewLocation: "https://www.google.com/maps/dir//OXYLOANS,+Phase+9,+The+Annexe+Phase-13,+INDU+FORTUNE+FIELDS,+CC-02,+Ground+Floor,+Block-C,+K+P+H+B,+Kukatpally+Housing+Board+Colony,+Kukatpally,+Hyderabad,+Telangana+500085/@17.4809431,78.3953379,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bcb918d3a955555:0x9414c8bca6f540e9!2m2!1d78.3847466!2d17.4752452?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
   whatsapp: "https://chat.whatsapp.com/GO99fD0qxawCgDY1QDhdxg?s=sw&p=a&mlu=4&ilr=4",
   instagram: "https://www.instagram.com/tvradhakrishna/",
+  x: "https://x.com/RadhakrishnaIND",
+  youtube: "https://www.youtube.com/@tvradhakrishna",
 } as const;
 
 type Platform = {
@@ -240,30 +248,6 @@ function StepCard({ step, index }: { step: Step; index: number }) {
   );
 }
 
-function FloatingTollFreeHelpline() {
-  return (
-    <aside
-      aria-label="Quick Call Helpline"
-      className="fixed bottom-5 right-4 z-40 sm:bottom-6 sm:right-6"
-    >
-      <a
-        href={TOLL_FREE_TEL}
-        className="group flex items-center gap-2.5 rounded-full border border-violet-400/40 bg-gradient-to-r from-violet-600 to-indigo-700 px-4 py-3 text-white shadow-[0_10px_25px_rgba(76,29,149,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_14px_30px_rgba(76,29,149,0.45)] active:scale-95"
-        aria-label={`Call Toll Free Helpline ${TOLL_FREE_DISPLAY}`}
-      >
-        <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
-          <PhoneCall size={18} />
-          <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-violet-300 ring-2 ring-violet-700" />
-        </span>
-        <span className="flex flex-col text-left">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-violet-100">Toll Free Helpline</span>
-          <span className="font-mono text-xs font-extrabold sm:text-sm">{TOLL_FREE_DISPLAY}</span>
-        </span>
-      </a>
-    </aside>
-  );
-}
-
 export default function OxyLinksPage() {
   const [platformTab, setPlatformTab] = useState<"web" | "android" | "ios">("web");
 
@@ -432,19 +416,19 @@ export default function OxyLinksPage() {
           </div>
         </section>
 
-        {/* CONTACT & SOCIAL HUB (WhatsApp, Instagram, and Toll-Free Support Helpline) */}
+        {/* CONTACT & SOCIAL HUB */}
         <section aria-labelledby="social-heading" className="pb-6 sm:pb-8">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2 sm:mb-5">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[.15em] text-violet-700">Stay Connected</p>
                 <h2 id="social-heading" className="mt-0.5 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">
                   Reach Out &amp; Follow TVRadhakrishna
                 </h2>
               </div>
-              <p className="text-xs text-slate-500">Official Helpline &amp; Community Channels</p>
+              <p className="text-xs text-slate-500 sm:text-sm">Official Helpline &amp; Community Channels</p>
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
               {/* TOLL FREE DIRECT CARD */}
               <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-violet-100 bg-gradient-to-r from-[#faf8ff] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(49,27,95,.055)] transition-all hover:border-violet-200 hover:shadow-[0_8px_22px_rgba(49,27,95,.10)]">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-sm">
@@ -464,41 +448,51 @@ export default function OxyLinksPage() {
                 </a>
               </article>
 
-              {/* WHATSAPP CARD */}
-              <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#edfff4] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(8,108,60,.055)] transition-all hover:border-emerald-200 hover:shadow-[0_8px_22px_rgba(8,108,60,.10)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#16a765] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
-                  <MessageCircle size={22} strokeWidth={2} aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.1em] text-emerald-700">WhatsApp Community</p>
-                  <h3 className="mt-0.5 text-[14px] font-bold leading-5 text-slate-900 sm:text-[15px]">TVRadhakrishna Community</h3>
-                  <p className="mt-0.5 text-xs text-slate-500">Updates &amp; opportunities</p>
-                </div>
-                <a href={URL.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Join WhatsApp Community"
-                  className={`${focus} inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 text-[12px] font-bold text-white transition-colors hover:bg-emerald-700`}>
-                  Join <ArrowUpRight size={15} aria-hidden="true" />
+              <nav
+                aria-label="TVRadhakrishna social channels"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_3px_12px_rgba(15,23,42,.055)] sm:gap-3 md:px-4"
+              >
+                <a
+                  href={URL.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Join the WhatsApp Community"
+                  title="WhatsApp Community"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#16a765] text-white transition-transform hover:scale-105 hover:bg-[#128c55]`}
+                >
+                  <FaWhatsapp size={25} aria-hidden="true" />
                 </a>
-              </article>
-
-              {/* INSTAGRAM CARD */}
-              <article className="group flex min-w-0 items-center gap-3 rounded-2xl border border-pink-100 bg-gradient-to-r from-[#fff2f8] via-white to-white p-3.5 shadow-[0_3px_12px_rgba(158,42,102,.055)] transition-all hover:border-pink-200 hover:shadow-[0_8px_22px_rgba(158,42,102,.10)]">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f7a438] via-[#e02f7b] to-[#783dc0] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)]">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[.1em] text-pink-700">Instagram</p>
-                  <h3 className="mt-0.5 text-[14px] font-bold leading-5 text-slate-900 sm:text-[15px]">Follow TVRadhakrishna</h3>
-                  <p className="mt-0.5 text-xs text-slate-500">Reels, stories &amp; news</p>
-                </div>
-                <a href={URL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow TVRadhakrishna on Instagram"
-                  className={`${focus} inline-flex min-h-10 shrink-0 items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-[#e0327f] to-[#8538b8] px-3 text-[12px] font-bold text-white transition-opacity hover:opacity-90`}>
-                  Follow <ArrowUpRight size={15} aria-hidden="true" />
+                <a
+                  href={URL.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow TVRadhakrishna on Instagram"
+                  title="Instagram"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f7a438] via-[#e02f7b] to-[#783dc0] text-white transition-transform hover:scale-105`}
+                >
+                  <FaInstagram size={24} aria-hidden="true" />
                 </a>
-              </article>
+                <a
+                  href={URL.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow TVRadhakrishna on X"
+                  title="X / Twitter"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-white transition-transform hover:scale-105 hover:bg-slate-800`}
+                >
+                  <FaXTwitter size={21} aria-hidden="true" />
+                </a>
+                <a
+                  href={URL.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit TVRadhakrishna on YouTube"
+                  title="YouTube"
+                  className={`${focus} inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white transition-transform hover:scale-105 hover:bg-red-700`}
+                >
+                  <FaYoutube size={25} aria-hidden="true" />
+                </a>
+              </nav>
             </div>
           </div>
         </section>
@@ -658,8 +652,6 @@ export default function OxyLinksPage() {
         </div>
       </footer>
 
-      {/* FLOATING QUICK-CALL ACTION BUTTON (Fixed Bottom Right - Always Displayed) */}
-      <FloatingTollFreeHelpline />
     </div>
   );
 }
