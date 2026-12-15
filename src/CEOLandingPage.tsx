@@ -2,13 +2,17 @@ import React, { useState, useRef, useEffect, type ReactNode } from "react";
 import "./landing.css";
 
 import InitiativeHeader from "./InitiativeHeader";
-import ceoImg280 from "./assets/opt/ceo-img0-280.webp";
-import ceoImg360 from "./assets/opt/ceo-img0-360.webp";
-import ceoImg430 from "./assets/opt/ceo-img0-430.webp";
-import gold320 from "./assets/opt/gold-320.webp";
-import gold480 from "./assets/opt/gold-480.webp";
-import hiringCard480 from "./assets/opt/hiring-card-480.webp";
-import hiringCard640 from "./assets/opt/hiring-card-640.webp";
+import ceoImg280 from "./assets/opt/ceo-img0-280-opt.webp";
+import ceoImg360 from "./assets/opt/ceo-img0-360-opt.webp";
+import ceoImg430 from "./assets/opt/ceo-img0-430-opt.webp";
+import gold320 from "./assets/opt/gold-320-opt.webp";
+import gold480 from "./assets/opt/gold-480-opt.webp";
+import hiringBanner320 from "./assets/opt/hiring-banner-320.webp";
+import hiringBanner480 from "./assets/opt/hiring-banner-480.webp";
+import hiringBanner640 from "./assets/opt/hiring-banner-640.webp";
+import hiringFab160 from "./assets/opt/hiring-fab-160.webp";
+import hiringFab360 from "./assets/opt/hiring-fab-360.webp";
+import tollFreeIcon64 from "./assets/opt/toll-free-64.webp";
 import goldOffer480 from "./assets/opt/gold-offer-480.webp";
 import goldOffer640 from "./assets/opt/gold-offer-640.webp";
 import subash480 from "./assets/opt/subash-480.webp";
@@ -255,8 +259,8 @@ const OPPORTUNITY_CARDS = [
   },
   {
     name: "We Are Hiring",
-    image:"https://i.ibb.co/Ld8Y7SgH/hiring1.png",
-    srcSet: "https://i.ibb.co/Ld8Y7SgH/hiring1.png 480w, https://i.ibb.co/Ld8Y7SgH/hiring1.png 640w",
+    image: hiringBanner480,
+    srcSet: `${hiringBanner320} 320w, ${hiringBanner480} 480w, ${hiringBanner640} 640w`,
     width: 640,
     height: 303,
     href: "/wearehiring",
@@ -1293,23 +1297,27 @@ function LoansHeroCard() {
     <>
       {/* Only keyframes here — Tailwind cannot create @keyframes from className */}
       <style>{`
-        @keyframes lhc-move{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lhc-shimmer{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-50%,0,0)}}
         @keyframes lhc-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-        @keyframes lhc-pulse{0%{box-shadow:0 0 0 0 rgba(168,240,210,.5)}70%{box-shadow:0 0 0 9px rgba(168,240,210,0)}100%{box-shadow:0 0 0 0 rgba(168,240,210,0)}}
+        @keyframes lhc-pulse-ring{0%{opacity:.75;transform:scale(1,1)}70%,100%{opacity:0;transform:scale(1.07,1.32)}}
       `}</style>
 
       <div className={HERO_CARD_CLASS}>
 
         <div className="relative flex flex-1 flex-col">
-          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] bg-[length:300%_100%] px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lhc-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
+          <span className="relative inline-flex w-fit items-center gap-[5px] overflow-hidden rounded-full px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(168,240,210,.38),inset_0_1px_0_rgba(255,255,255,.6)] sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
             <span
               aria-hidden="true"
-              className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[200%] bg-[linear-gradient(100deg,#a8f0d2,#c9b6ff,#ff9ecd,#89e8ff,#a8f0d2)] animate-[lhc-shimmer_6s_ease-in-out_infinite] motion-reduce:animate-none"
             />
-            Our Primary Business
+            <span
+              aria-hidden="true"
+              className="relative z-10 h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lhc-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+            />
+            <span className="relative z-10">Our Primary Business</span>
           </span>
 
-          <h2 className="mt-1.5 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lhc-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[1.65rem] xl:text-[1.85rem]">
+          <h2 className="mt-1.5 block bg-[linear-gradient(100deg,#a8f0d2_0%,#ffffff_48%,#c9b6ff_100%)] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent sm:text-[1.65rem] xl:text-[1.85rem]">
             Loans
           </h2>
 
@@ -1341,7 +1349,7 @@ function LoansHeroCard() {
             <div className="relative w-full sm:w-[195px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[9px] animate-[lhc-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+                className="pointer-events-none absolute inset-0 rounded-[9px] shadow-[0_0_0_2px_rgba(168,240,210,.55)] animate-[lhc-pulse-ring_2.4s_ease-out_infinite] motion-reduce:animate-none"
               />
               <a
                 href={LOAN_APPLY_URL}
@@ -1396,23 +1404,27 @@ function LendersInvestorsHeroCard() {
     <>
       {/* Only keyframes here — Tailwind cannot create @keyframes from className */}
       <style>{`
-        @keyframes lic-move{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes lic-shimmer{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-50%,0,0)}}
         @keyframes lic-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-        @keyframes lic-pulse{0%{box-shadow:0 0 0 0 rgba(201,182,255,.55)}70%{box-shadow:0 0 0 9px rgba(201,182,255,0)}100%{box-shadow:0 0 0 0 rgba(201,182,255,0)}}
+        @keyframes lic-pulse-ring{0%{opacity:.75;transform:scale(1,1)}70%,100%{opacity:0;transform:scale(1.07,1.32)}}
       `}</style>
 
       <div className={HERO_CARD_CLASS}>
 
         <div className="relative flex flex-1 flex-col">
-          <span className="inline-flex w-fit items-center gap-[5px] rounded-full bg-[linear-gradient(100deg,#c9b6ff,#89e8ff,#ff9ecd,#c9b6ff)] bg-[length:300%_100%] px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(137,232,255,.35),inset_0_1px_0_rgba(255,255,255,.6)] animate-[lic-move_6s_ease-in-out_infinite] motion-reduce:animate-none sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
+          <span className="relative inline-flex w-fit items-center gap-[5px] overflow-hidden rounded-full px-2 py-[2.5px] text-[9px] font-extrabold uppercase tracking-[.08em] text-[#1d1550] shadow-[0_0_12px_rgba(137,232,255,.35),inset_0_1px_0_rgba(255,255,255,.6)] sm:gap-1.5 sm:px-2.5 sm:py-[3px] sm:text-[9.5px] sm:tracking-[.09em]">
             <span
               aria-hidden="true"
-              className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lic-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[200%] bg-[linear-gradient(100deg,#c9b6ff,#89e8ff,#ff9ecd,#c9b6ff)] animate-[lic-shimmer_6s_ease-in-out_infinite] motion-reduce:animate-none"
             />
-            Our Investment Business
+            <span
+              aria-hidden="true"
+              className="relative z-10 h-[5px] w-[5px] shrink-0 rounded-full bg-[#1d1550] animate-[lic-dot_1.4s_ease-in-out_infinite] motion-reduce:animate-none sm:h-1.5 sm:w-1.5"
+            />
+            <span className="relative z-10">Our Investment Business</span>
           </span>
 
-          <h2 className="mt-1.5 block whitespace-nowrap bg-[linear-gradient(100deg,#c9b6ff_0%,#ffffff_48%,#89e8ff_100%)] bg-[length:220%_100%] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent animate-[lic-move_7s_ease-in-out_infinite] motion-reduce:animate-none sm:text-[1.65rem] xl:text-[1.85rem]">
+          <h2 className="mt-1.5 block whitespace-nowrap bg-[linear-gradient(100deg,#c9b6ff_0%,#ffffff_48%,#89e8ff_100%)] bg-clip-text font-['Sora','Segoe_UI',Arial,sans-serif] text-[1.4rem] font-black leading-none tracking-[-.045em] text-transparent sm:text-[1.65rem] xl:text-[1.85rem]">
             Lend / Invest
           </h2>
 
@@ -1445,7 +1457,7 @@ function LendersInvestorsHeroCard() {
             <div className="relative w-full sm:w-[195px]">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[9px] animate-[lic-pulse_2.4s_ease-out_infinite] motion-reduce:animate-none"
+                className="pointer-events-none absolute inset-0 rounded-[9px] shadow-[0_0_0_2px_rgba(201,182,255,.55)] animate-[lic-pulse-ring_2.4s_ease-out_infinite] motion-reduce:animate-none"
               />
               <a
                 href={LENDER_REGISTER_URL}
@@ -1745,7 +1757,7 @@ function FloatingSupportWidget({ onWriteToUs }: FloatingSupportWidgetProps) {
             </span>
           ) : (
             <img
-              src="https://www.oxyglobal.tech/assets/toll-free-icon-CgVB15Mt.webp"
+              src={tollFreeIcon64}
               alt=""
               aria-hidden="true"
               width={32}
@@ -1851,13 +1863,13 @@ export default function CEOLandingPage({
       ),
     );
     const initialized = new WeakSet<Element>();
-    const viewportThreshold = window.innerHeight * 0.95;
     const observer = new IntersectionObserver(
       (entries, observerInstance) => {
         entries.forEach((entry) => {
           const el = entry.target as HTMLElement;
           if (!initialized.has(el)) {
             initialized.add(el);
+            const viewportThreshold = (entry.rootBounds?.height ?? 800) * 0.95;
             if (
               entry.isIntersecting ||
               entry.boundingClientRect.top < viewportThreshold
@@ -1967,7 +1979,7 @@ export default function CEOLandingPage({
             </li>
           </ol>
           <a
-            href="https://www.askoxy.ai/main/writetous"
+            href="https://www.askoxy.ai/main/writetous?type=TVRADHA"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Continue to Write to Us (opens in a new tab)"
@@ -2008,7 +2020,7 @@ export default function CEOLandingPage({
                 id="hero-heading"
                 className="ceo-gradient-heading hero-journey-gradient font-display mt-3.5 max-w-[760px] text-[clamp(1.875rem,4.5vw,4.075rem)] font-extrabold leading-[0.96] tracking-[-0.05em] sm:mt-4 sm:text-[clamp(2.375rem,4vw,3.475rem)] lg:mt-3"
               >
-                <span className="block">Every Journey.</span>
+                <span className="block">Every Journey,</span>
                 <span className="mt-1 block sm:mt-1.5">One AI Partner.</span>
               </h1>
               <p className="mt-5 max-w-[680px] text-[15px] font-semibold leading-7 text-white sm:mt-6 lg:mt-4 sm:text-[17px] lg:text-[18px]">
@@ -2310,10 +2322,9 @@ export default function CEOLandingPage({
               #instagram .ig-copy{min-width:0;padding:12px 0 18px}
               /* Light typography on the existing dark purple page background. */
               #instagram .ig-kicker{color:#ffd5ec}
-              #instagram .ig-heading{color:#fff2fb;background:linear-gradient(105deg,#fff8ff 0%,#ffc0e6 32%,#ff91bd 57%,#ffffff 82%,#fff8ff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ig-color-flow 11s ease-in-out infinite}
+              #instagram .ig-heading{color:#fff2fb;background:linear-gradient(105deg,#fff8ff 0%,#ffc0e6 32%,#ff91bd 57%,#ffffff 82%,#fff8ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
               #instagram .ig-description{color:rgba(255,255,255,.9)}
               #instagram .ig-description strong{color:#ffe0f1}
-              @keyframes ig-color-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
               /* Reveal is enabled only by JS after the section is observed. */
               #instagram.ig-motion-enabled .ig-open-visual img{opacity:0;transform:translate3d(-22px,24px,0) scale(.89) rotate(-3deg);transition:transform 1.1s cubic-bezier(.19,1,.22,1),opacity .85s ease}
               #instagram.ig-motion-enabled .ig-copy>*{opacity:0;transform:translate3d(16px,18px,0);transition:transform .8s cubic-bezier(.19,1,.22,1),opacity .7s ease}
@@ -2935,11 +2946,13 @@ export default function CEOLandingPage({
         className={`${focus} fixed bottom-5 left-4 z-40 block w-32 transition-transform duration-200 hover:-translate-y-0.5 sm:bottom-6 sm:left-6 sm:w-48`}
       >
         <img
-          // src="https://i.ibb.co/DP2C9ZNm/We-Are-Hiring-AI-Banner.png"
-          src="https://i.ibb.co/Gv6jvtnd/hiring-banner-640x238.png"
+          src={hiringFab160}
+          srcSet={`${hiringFab160} 160w, ${hiringFab360} 360w`}
+          sizes="(max-width: 639px) 128px, 192px"
           alt="We're hiring — explore open positions"
-          width={640}
-          height={238}
+          width={160}
+          height={50}
+          loading="lazy"
           decoding="async"
           className="block h-auto w-full"
         />

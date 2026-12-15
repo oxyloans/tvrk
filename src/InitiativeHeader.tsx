@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import "./header.css";
 import { useLocation, useNavigate } from "react-router-dom";
-import HEADER_LOGO_COLOR from "./assets/opt/logo-tvrk (1).webp";
-import HEADER_LOGO_WHITE from "./assets/opt/logo-tvrk white (1).webp";
+import HEADER_LOGO_COLOR_210 from "./assets/opt/logo-tvrk-color-210.webp";
+import HEADER_LOGO_COLOR_420 from "./assets/opt/logo-tvrk-color-420.webp";
+import HEADER_LOGO_WHITE_210 from "./assets/opt/logo-tvrk-white-210.webp";
+import HEADER_LOGO_WHITE_420 from "./assets/opt/logo-tvrk-white-420.webp";
 
 type InitiativeHeaderProps = {
   active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival";
@@ -22,11 +24,13 @@ export default function InitiativeHeader({
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hasScrolledOnce, setHasScrolledOnce] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const resourceRef = useRef<HTMLDivElement>(null);
+  const scrollYRef = useRef(0);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -51,7 +55,11 @@ export default function InitiativeHeader({
 
     const applyScrollVisuals = () => {
       const y = window.scrollY;
+      scrollYRef.current = y;
       const nextScrolled = y > 28;
+      if (nextScrolled) {
+        setHasScrolledOnce(true);
+      }
       setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       if (y <= 0) {
         if (progressBarRef.current) {
@@ -81,16 +89,15 @@ export default function InitiativeHeader({
     if ("ResizeObserver" in window) {
       resizeObserver = new ResizeObserver(() => {
         maxScroll = 0;
-        if (window.scrollY > 0) {
+        if (scrollYRef.current > 0) {
           scheduleUpdate();
         }
       });
       resizeObserver.observe(document.documentElement);
     }
 
-    if (window.scrollY > 0) {
-      scheduleUpdate();
-    }
+    // Defer initial scroll check to rAF so we don't trigger a synchronous forced reflow on mount
+    scheduleUpdate();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", measureMaxScroll, { passive: true });
     return () => {
@@ -175,7 +182,9 @@ export default function InitiativeHeader({
     const visibleRatios = new Map<string, number>();
 
     const onScrollTop = () => {
-      if (window.scrollY < 260) {
+      const y = window.scrollY;
+      scrollYRef.current = y;
+      if (y < 260) {
         setActiveSection("about");
       }
     };
@@ -190,7 +199,7 @@ export default function InitiativeHeader({
             entry.isIntersecting ? entry.intersectionRatio : 0
           );
         }
-        if (window.scrollY < 260) {
+        if (scrollYRef.current < 260) {
           setActiveSection("about");
           return;
         }
@@ -453,7 +462,9 @@ export default function InitiativeHeader({
             <div className="tvrk-header-logo-wrap">
               {/* White Logo (Dark header mode) */}
               <img
-                src={HEADER_LOGO_WHITE}
+                src={HEADER_LOGO_WHITE_210}
+                srcSet={`${HEADER_LOGO_WHITE_210} 210w, ${HEADER_LOGO_WHITE_420} 420w`}
+                sizes="(max-width: 639px) 180px, 210px"
                 alt="TV Radhakrishna"
                 width={210}
                 height={62}
@@ -463,18 +474,22 @@ export default function InitiativeHeader({
                   isScrolled && !open ? "is-hidden" : ""
                 }`}
               />
-              {/* Color Logo (Light scrolled header mode) */}
-              <img
-                src={HEADER_LOGO_COLOR}
-                alt="TV Radhakrishna"
-                width={210}
-                height={62}
-                decoding="async"
-                loading="lazy"
-                className={`tvrk-logo-img tvrk-logo-color ${
-                  !isScrolled || open ? "is-hidden" : ""
-                }`}
-              />
+              {/* Color Logo (Light scrolled header mode) — mounted only once scrolled */}
+              {(hasScrolledOnce || isScrolled) && (
+                <img
+                  src={HEADER_LOGO_COLOR_210}
+                  srcSet={`${HEADER_LOGO_COLOR_210} 210w, ${HEADER_LOGO_COLOR_420} 420w`}
+                  sizes="(max-width: 639px) 180px, 210px"
+                  alt="TV Radhakrishna"
+                  width={210}
+                  height={62}
+                  decoding="async"
+                  loading="lazy"
+                  className={`tvrk-logo-img tvrk-logo-color ${
+                    !isScrolled || open ? "is-hidden" : ""
+                  }`}
+                />
+              )}
             </div>
           </a>
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import InitiativeHeader from "./InitiativeHeader";
 import foundationDonationImg from "./assets/opt/foundation-donation.webp";
-import foundationRadhaImg from "./assets/opt/foundation-radha.webp";
+import ceoRadhaImg from "./assets/opt/ceo-img0-360-opt.webp";
 import foundationRanaImg from "./assets/opt/foundation-rana.webp";
 import foundationC4Img from "./assets/opt/foundation-c4.webp";
 import foundationDs3Img from "./assets/opt/foundation-ds3.webp";
@@ -94,7 +94,7 @@ function FoundationVideoPlayer({ video }: { video: FoundationVideo }) {
 
 const FOUNDATION_IMAGES = {
   donation: foundationDonationImg,
-  greenElectionsLead: foundationRadhaImg,
+  greenElectionsLead: ceoRadhaImg,
   oxy19Recognition: foundationRanaImg,
   climateMission: [
     {
