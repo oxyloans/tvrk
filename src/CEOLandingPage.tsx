@@ -1972,7 +1972,7 @@ export default function CEOLandingPage({
                 id="write-to-us-description"
                 className="mt-2 text-sm leading-6 text-[#565064]"
               >
-                Share your questions or feedback through ASKOXY.AI.
+                Share your questions or feedback using the Write to Radhakrishna inquiry form on ASKOXY.AI.
               </p>
             </div>
             <button
@@ -1986,20 +1986,19 @@ export default function CEOLandingPage({
           </div>
           <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6 text-[#565064]">
             <li>
-              Go to <strong className="text-[#241b67]">ASKOXY.AI</strong> and
-              register or log in.
+              Click <strong className="text-[#241b67]">Continue to Write to Us</strong>{" "}
+              and register or log in to ASKOXY.AI, if required.
             </li>
             <li>
-              Open the sidebar and select{" "}
-              <strong className="text-[#241b67]">Help &amp; Support</strong>.
+              In <strong className="text-[#241b67]">Write to Radhakrishna</strong>,
+              select Jobs, Loans, Gold, Real Estate or Other.
             </li>
             <li>
-              Choose <strong className="text-[#241b67]">Write to Us</strong> and
-              send your message.
+              Enter your query and submit your message.
             </li>
           </ol>
           <a
-            href="https://www.askoxy.ai/main/writetous?type=TVRADHA"
+            href="https://www.askoxy.ai/main/writetous?source=tvradhakrishna"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Continue to Write to Us (opens in a new tab)"
