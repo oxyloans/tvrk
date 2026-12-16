@@ -6,6 +6,9 @@ import ceoImg280 from "./assets/opt/ceo-img0-280-opt.webp";
 import ceoImg360 from "./assets/opt/ceo-img0-360-opt.webp";
 import ceoImg430 from "./assets/opt/ceo-img0-430-opt.webp";
 import gold320 from "./assets/opt/gold-320-opt.webp";
+import studyabroad320 from "./assets/opt/studyabroad-320.webp";
+import studyabroad480 from "./assets/opt/studyabroad-480.webp";
+import studyabroad640 from "./assets/opt/studyabroad-640.webp";
 import gold480 from "./assets/opt/gold-480-opt.webp";
 import hiringBanner320 from "./assets/opt/hiring-banner-320.webp";
 import hiringBanner480 from "./assets/opt/hiring-banner-480.webp";
@@ -258,15 +261,6 @@ const OPPORTUNITY_CARDS = [
     external: false,
   },
   {
-    name: "We Are Hiring",
-    image: hiringBanner480,
-    srcSet: `${hiringBanner320} 320w, ${hiringBanner480} 480w, ${hiringBanner640} 640w`,
-    width: 640,
-    height: 303,
-    href: "/wearehiring",
-    external: false,
-  },
-  {
     name: "Buy 5 Grams. Win 5 Grams",
     image: goldOffer640,
     srcSet: `${goldOffer480} 480w, ${goldOffer640} 640w`,
@@ -275,15 +269,25 @@ const OPPORTUNITY_CARDS = [
     href: "https://www.oxygold.ai/",
     external: true,
   },
-  //   {
-  //   name: "We Are Hiring",
-  //   image: "https://i.ibb.co/svZLD3W0/hiring1.png",
-  //   srcSet: "https://i.ibb.co/svZLD3W0/hiring1.png 480w, https://i.ibb.co/svZLD3W0/hiring1.png 639w",
-  //   width: 639,
-  //   height: 302,
-  //   href: "https://www.askoxy.ai/main/askoxyjobs",
-  //   external: true,
-  // }
+  {
+    name: "Study Abroad",
+    image: studyabroad480,
+    srcSet: `${studyabroad320} 320w, ${studyabroad480} 480w, ${studyabroad640} 640w`,
+    width: 640,
+    height: 303,
+    href: "https://www.askoxy.ai/main/askoxyjobs",
+    external: true,
+  },
+  {
+    name: "We Are Hiring",
+    image: hiringBanner480,
+    srcSet: `${hiringBanner320} 320w, ${hiringBanner480} 480w, ${hiringBanner640} 640w`,
+    width: 640,
+    height: 303,
+    href: "/wearehiring",
+    external: false,
+  },
+  
 ];
 /* =========================================================
    VISIT PLATFORMS
@@ -1157,11 +1161,17 @@ function OpportunityCards() {
   const activeRef = useRef(0);
   const lastInteraction = useRef(0);
   const isVisibleRef = useRef(true);
+  const isHoveredRef = useRef(false);
 
   const goTo = (index: number, smooth = true) => {
     const track = trackRef.current;
-    const card = track?.children[index] as HTMLElement | undefined;
+    const clamped =
+      ((index % OPPORTUNITY_CARDS.length) + OPPORTUNITY_CARDS.length) %
+      OPPORTUNITY_CARDS.length;
+    const card = track?.children[clamped] as HTMLElement | undefined;
     if (!track || !card) return;
+    activeRef.current = clamped;
+    setActive(clamped);
     track.scrollTo({
       left: card.offsetLeft,
       behavior: smooth ? "smooth" : "auto",
@@ -1197,15 +1207,14 @@ function OpportunityCards() {
     );
     cards.forEach((c) => cardObserver.observe(c));
 
-    const mobile = window.matchMedia("(max-width: 767px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
       if (
         !track ||
-        !mobile.matches ||
         reduced.matches ||
         document.hidden ||
         !isVisibleRef.current ||
+        isHoveredRef.current ||
         Date.now() - lastInteraction.current < 6500 ||
         track.contains(document.activeElement)
       )
@@ -1221,13 +1230,25 @@ function OpportunityCards() {
     };
   }, []);
 
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   return (
-    <div className="w-full min-w-0">
+    <div
+      className="w-full min-w-0"
+      onMouseEnter={() => {
+        isHoveredRef.current = true;
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false;
+      }}
+    >
       <div
         ref={trackRef}
         role="group"
         aria-label="Explore opportunities"
-        className="oxy-opportunity-track relative flex w-full snap-x snap-mandatory items-center gap-3 overflow-x-auto overscroll-x-contain pb-1 md:grid md:grid-cols-3 md:gap-3.5 lg:gap-4 md:overflow-visible md:pb-0"
+        className="oxy-opportunity-track relative flex w-full snap-x snap-mandatory items-center gap-3 overflow-x-auto overscroll-x-contain pb-1 sm:gap-3.5 lg:gap-4"
         onPointerDown={() => {
           lastInteraction.current = Date.now();
         }}
@@ -1239,13 +1260,13 @@ function OpportunityCards() {
             target={card.external ? "_blank" : undefined}
             rel={card.external ? "noopener noreferrer" : undefined}
             aria-label={card.name}
-            className={`${focus} oxy-opportunity-card block w-[calc(84%+4px)] min-w-[calc(84%+4px)] shrink-0 rounded-xl transition-transform duration-300 md:w-full md:min-w-0 md:hover:-translate-y-1`}
+            className={`${focus} oxy-opportunity-card block w-[84%] min-w-[84%] shrink-0 rounded-xl transition-transform duration-300 sm:w-[calc(48%-6px)] sm:min-w-[calc(48%-6px)] lg:w-[calc(32%-8px)] lg:min-w-[calc(32%-8px)] md:hover:-translate-y-1`}
           >
             <div className="overflow-hidden rounded-xl p-[2px]">
               <img
                 src={card.image}
                 srcSet={card.srcSet}
-                sizes="(max-width: 767px) 84vw, 33vw"
+                sizes="(max-width: 639px) 84vw, (max-width: 1023px) 48vw, 260px"
                 width={card.width}
                 height={card.height}
                 alt={card.name}
@@ -1258,7 +1279,9 @@ function OpportunityCards() {
           </a>
         ))}
       </div>
-      <div className="mt-1 flex items-center justify-center gap-2 md:hidden">
+
+      {/* Pagination indicators across all devices */}
+      <div className="mt-1.5 flex items-center justify-center gap-2">
         {OPPORTUNITY_CARDS.map((card, index) => (
           <button
             key={card.name}
@@ -1267,12 +1290,9 @@ function OpportunityCards() {
             aria-current={active === index ? "true" : undefined}
             onClick={() => {
               lastInteraction.current = Date.now();
-              goTo(
-                index,
-                !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-              );
+              goTo(index, !reducedMotion);
             }}
-            className={`${focus} flex h-8 min-w-7 items-center justify-center rounded-full`}
+            className={`${focus} flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-full`}
           >
             <span
               className={`h-1.5 w-6 origin-center rounded-full transition-[transform,opacity] duration-200 ${active === index ? "scale-x-100 bg-[#ffd5a5] opacity-100" : "scale-x-[0.35] bg-white/40 opacity-75"}`}
@@ -2030,11 +2050,15 @@ export default function CEOLandingPage({
                 Jobs, Skills, Study Abroad, Gold &amp; Silver, AI, Funding, Real
                 Estate and Loans for Education, Marriage &amp; Home.
               </p>
-              <div className="mt-5 grid w-full max-w-[752px] items-stretch gap-7 sm:mt-6 md:max-lg:grid-cols-2 md:max-lg:gap-8 min-[1180px]:max-w-[1000px] min-[1180px]:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] min-[1180px]:gap-9">
+              <div className="mt-5 grid w-full max-w-[752px] items-stretch gap-6 sm:mt-6 md:max-w-[840px] md:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)] md:gap-7 lg:gap-8 min-[1180px]:max-w-[1000px] min-[1180px]:gap-9">
                 <LoansHeroCard />
                 <span
                   aria-hidden="true"
-                  className="hidden w-px self-stretch bg-gradient-to-b from-transparent via-white/25 to-transparent min-[1180px]:block"
+                  className="block h-px w-full bg-gradient-to-r from-transparent via-white/25 to-transparent md:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hidden w-px self-stretch bg-gradient-to-b from-transparent via-white/25 to-transparent md:block"
                 />
                 <LendersInvestorsHeroCard />
               </div>

@@ -16,6 +16,7 @@ const OxyLinksPage = lazy(() => import("./OxyLinksPage"));
 const HiringPage = lazy(() => import("./wearehiring"));
 const BankPartnershipProposal = lazy(() => import("./BankPartnershipProposal"));
 const SellYourOldGoldPage = lazy(() => import("./SellYourOldGoldPage"));
+const SocialMediaPage = lazy(() => import("./SocialMediaPage"));
 
 function PageLoader() {
   return (
@@ -130,6 +131,8 @@ const PAGE_TITLES = {
   "/hisff": "HISFF 2027 | Radhakrishna T",
   "/sell-your-old-gold": "Sell Your Old Gold | oxyGold.ai",
   "/sell-old-gold": "Sell Your Old Gold | oxyGold.ai",
+  "/smlinks": "Social Media | Radhakrishna T",
+  "/sm-links": "Social Media | Radhakrishna T",
   "/bank-proposal": "Bank Partnership Proposal | Radhakrishna T",
 };
 function readUtmParams(search) {
@@ -268,6 +271,8 @@ function AppRoutes() {
           <Route path="/hiring" element={<HiringPage />} />
           <Route path="/sell-your-old-gold" element={<SellYourOldGoldPage />} />
           <Route path="/sell-old-gold" element={<SellYourOldGoldPage />} />
+          <Route path="/smlinks" element={<SocialMediaPage />} />
+          <Route path="/sm-links" element={<SocialMediaPage />} />
           <Route path="/bank-proposal" element={<BankPartnershipProposal />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
