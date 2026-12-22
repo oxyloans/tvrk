@@ -17,6 +17,7 @@ const HiringPage = lazy(() => import("./wearehiring"));
 const BankPartnershipProposal = lazy(() => import("./BankPartnershipProposal"));
 const SellYourOldGoldPage = lazy(() => import("./SellYourOldGoldPage"));
 const SocialMediaPage = lazy(() => import("./SocialMediaPage"));
+const KneeGpt = lazy(() => import("./KneeGpt"));
 
 function PageLoader() {
   return (
@@ -274,6 +275,7 @@ function AppRoutes() {
           <Route path="/smlinks" element={<SocialMediaPage />} />
           <Route path="/sm-links" element={<SocialMediaPage />} />
           <Route path="/bank-proposal" element={<BankPartnershipProposal />} />
+          <Route path="/knee-gpt" element={<KneeGpt />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
