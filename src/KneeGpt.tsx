@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import kneeVideo from "/src/assets/dr_kishorekarumuri_orthopedic_instagram.mp4";
+import InitiativeHeader from "./InitiativeHeader";
 
 const CHAT_URL =
   "https://www.askoxy.ai/8f1ece7c-48b4-43bc-a99c-5a7407052d61/8f1ece7c-48b4-43bc-a99c-5a7407052d61/kneegpt";
@@ -337,10 +338,12 @@ const ReelPlayer = () => {
 };
 
 const KneeGPTPage = () => (
-  <main className="flex min-h-[100svh] w-full items-center overflow-x-clip bg-[linear-gradient(105deg,#d9f3ef_0%,#e3ecfb_52%,#e4dcfb_100%)] text-[#1f1a4d]">
-    <style>{animations}</style>
+  <>
+    <InitiativeHeader active="kneegpt" />
+    <main className="flex min-h-[100svh] w-full items-center overflow-x-clip bg-[linear-gradient(105deg,#d9f3ef_0%,#e3ecfb_52%,#e4dcfb_100%)] text-[#1f1a4d]">
+      <style>{animations}</style>
 
-    <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:py-5 xl:gap-24 xl:px-12">
+      <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:py-5 xl:gap-24 xl:px-12">
       {/* Left: text */}
       <section className="min-w-0">
         <Heading />
@@ -387,8 +390,9 @@ const KneeGPTPage = () => (
           <ReelPlayer />
         </div>
       </section>
-    </div>
-  </main>
+      </div>
+    </main>
+  </>
 );
 
 export default KneeGPTPage;

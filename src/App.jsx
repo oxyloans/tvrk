@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef } from "react";
+import { publicRoutes, pageTitles } from "./route-manifest.mjs";
 import {
   BrowserRouter,
   Navigate,
@@ -18,7 +19,20 @@ const BankPartnershipProposal = lazy(() => import("./BankPartnershipProposal"));
 const SellYourOldGoldPage = lazy(() => import("./SellYourOldGoldPage"));
 const SocialMediaPage = lazy(() => import("./SocialMediaPage"));
 const KneeGpt = lazy(() => import("./KneeGpt"));
-
+const routeComponents = {
+  CEOLandingPage,
+  OxyFoundationPage,
+  OxyLinksPage,
+  BridgitalNationPage,
+  CertificatesPage,
+  ZoomMeetSection,
+  HISFF2027Page,
+  HiringPage,
+  SellYourOldGoldPage,
+  SocialMediaPage,
+  BankPartnershipProposal,
+  KneeGpt,
+};
 function PageLoader() {
   return (
     <div
@@ -119,23 +133,7 @@ const UTM_KEYS = [
   "utm_term",
   "utm_content",
 ];
-const PAGE_TITLES = {
-  "/": "Radhakrishna T | CEO & Co-Founder",
-  "/hiring": "We Are Hiring | ASKOXY.AI",
-  "/wearehiring": "We Are Hiring | ASKOXY.AI",
-  "/oxy-foundation": "OXY Foundation | Radhakrishna T",
-  "/bridgital-nation": "Bridgital Nation | Radhakrishna T",
-  "/certificates": "Certificates | Radhakrishna T",
-  "/links": "OXY Links & Jobs",
-  "/zoommeet": "Daily Zoom Meeting",
-  "/hisff-2027": "HISFF 2027 | Radhakrishna T",
-  "/hisff": "HISFF 2027 | Radhakrishna T",
-  "/sell-your-old-gold": "Sell Your Old Gold | oxyGold.ai",
-  "/sell-old-gold": "Sell Your Old Gold | oxyGold.ai",
-  "/smlinks": "Social Media | Radhakrishna T",
-  "/sm-links": "Social Media | Radhakrishna T",
-  "/bank-proposal": "Bank Partnership Proposal | Radhakrishna T",
-};
+
 function readUtmParams(search) {
   const params = new URLSearchParams(search);
   const incoming = {};
@@ -159,7 +157,7 @@ function GoogleAnalyticsTracker() {
   const { pathname, search } = useLocation();
   useEffect(() => {
     const normalizedPath = pathname.replace(/\/$/, "") || "/";
-    const title = PAGE_TITLES[normalizedPath] || document.title;
+    const title = pageTitles[normalizedPath] || document.title;
     document.title = title;
     const { utm, isNewUtm } = readUtmParams(search);
     const analyticsWindow = window;
@@ -256,27 +254,27 @@ function ScrollHandler() {
 }
 function AppRoutes() {
   const location = useLocation();
+
   return (
     <PageErrorBoundary key={location.pathname}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<CEOLandingPage />} />
-          <Route path="/oxy-foundation" element={<OxyFoundationPage />} />
-          <Route path="/links" element={<OxyLinksPage />} />
-          <Route path="/bridgital-nation" element={<BridgitalNationPage />} />
-          <Route path="/certificates" element={<CertificatesPage />} />
-          <Route path="/zoommeet" element={<ZoomMeetSection />} />
-          <Route path="/hisff-2027" element={<HISFF2027Page />} />
-          <Route path="/hisff" element={<HISFF2027Page />} />
-          <Route path="/wearehiring" element={<HiringPage />} />
-          <Route path="/hiring" element={<HiringPage />} />
-          <Route path="/sell-your-old-gold" element={<SellYourOldGoldPage />} />
-          <Route path="/sell-old-gold" element={<SellYourOldGoldPage />} />
-          <Route path="/smlinks" element={<SocialMediaPage />} />
-          <Route path="/sm-links" element={<SocialMediaPage />} />
-          <Route path="/bank-proposal" element={<BankPartnershipProposal />} />
-          <Route path="/knee-gpt" element={<KneeGpt />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {publicRoutes.map(({ path, page }) => {
+            const Page = routeComponents[page];
+
+            return (
+              <Route
+                key={path}
+                path={path}
+                element={<Page />}
+              />
+            );
+          })}
+
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
+          />
         </Routes>
       </Suspense>
     </PageErrorBoundary>

@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-
+import { staticRoutePages } from "./scripts/static-route-pages.mjs";
 const securityHeaders = {
   "Cross-Origin-Opener-Policy": "same-origin",
   "X-Frame-Options": "DENY",
@@ -22,7 +22,8 @@ const securityHeaders = {
 };
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  base: "/",
+  plugins: [tailwindcss(), staticRoutePages()],
   preview: {
     headers: securityHeaders,
   },

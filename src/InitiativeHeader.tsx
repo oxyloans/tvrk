@@ -7,10 +7,11 @@ import HEADER_LOGO_WHITE_210 from "./assets/opt/logo-tvrk-white-210.webp";
 import HEADER_LOGO_WHITE_420 from "./assets/opt/logo-tvrk-white-420.webp";
 
 type InitiativeHeaderProps = {
-  active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival";
+  active?: "home" | "foundation" | "bridgital" | "certificates" | "links" | "hiring" | "festival" | "kneegpt";
 };
 
 const resourceLinks = [
+  { href: "/knee-gpt", label: "KneeGPT", key: "kneegpt" },
   { href: "/oxy-foundation", label: "OXY Foundation", key: "foundation" },
   { href: "/bridgital-nation", label: "Bridgital Nation", key: "bridgital" },
   { href: "/certificates", label: "Certificates", key: "certificates" },
@@ -323,7 +324,8 @@ export default function InitiativeHeader({
 
   const resourcesActive =
     !isHome &&
-    (active === "foundation" ||
+    (active === "kneegpt" ||
+      active === "foundation" ||
       active === "bridgital" ||
       active === "certificates" ||
       active === "links");

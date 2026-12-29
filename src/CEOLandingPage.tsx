@@ -2410,6 +2410,143 @@ export default function CEOLandingPage({
           </div>
         </section>
         {/* =====================================================
+            KNEEGPT SHOWCASE
+        ===================================================== */}
+        <section
+          id="knee-gpt"
+          aria-labelledby="knee-gpt-heading"
+          className="perf-section scroll-mt-24 py-10 text-white sm:py-14 lg:py-16"
+        >
+          <div className="tvrk-container mx-auto">
+            <div className="vision-panel overflow-hidden rounded-[28px] border border-white/15 bg-[radial-gradient(circle_at_top_right,rgba(127,211,200,0.16),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(132,100,236,0.22),transparent_50%),rgba(255,255,255,0.04)] p-5 sm:rounded-[34px] sm:p-8 lg:p-10 xl:p-12">
+              <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 xl:gap-14">
+                <div className="min-w-0">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#7fd3c8]/35 bg-[#0b7a70]/25 px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#9ff0e5] sm:text-[11px]">
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full bg-[#5eead4] animate-pulse motion-reduce:animate-none"
+                    />
+                    <span>Healthcare AI · ASKOXY.AI</span>
+                  </div>
+
+                  <h2
+                    id="knee-gpt-heading"
+                    className="font-display mt-3.5 bg-[linear-gradient(100deg,#7fd3c8_0%,#ffffff_48%,#c9b6ff_100%)] bg-clip-text text-[clamp(2rem,5vw,3.35rem)] font-extrabold leading-[1.04] tracking-[-0.045em] text-transparent"
+                  >
+                    KneeGPT
+                  </h2>
+
+                  <p className="mt-2.5 text-base font-bold leading-snug text-white sm:text-xl">
+                    A <span className="text-[#7fd3c8]">surgery legend</span>{" "}
+                    meets an{" "}
+                    <span className="text-[#c9b6ff]">AI visionary</span>. Two
+                    worlds. One mission.
+                  </p>
+
+                  <p className="mt-3 max-w-2xl text-sm font-medium leading-6 text-white/80 sm:text-[15px] sm:leading-7">
+                    Explore AI-powered knee health and robotic joint replacement
+                    insights—built to make expert orthopedic knowledge clear,
+                    accessible, and interactive.
+                  </p>
+
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-[#7fd3c8]/25 bg-white/[0.06] p-4 backdrop-blur-sm">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7fd3c8]">
+                        10,000+ Surgeries
+                      </p>
+                      <h3 className="font-display mt-1 text-sm font-bold text-white sm:text-base">
+                        Dr. Kishore Karumuri
+                      </h3>
+                      <p className="mt-1 text-xs font-medium leading-5 text-white/75">
+                        Trains surgeons in robotic joint replacement
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-[#c9b6ff]/25 bg-white/[0.06] p-4 backdrop-blur-sm">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c9b6ff]">
+                        ₹1,800+ Crore Disbursed
+                      </p>
+                      <h3 className="font-display mt-1 text-sm font-bold text-white sm:text-base">
+                        Rtn. Radhakrishna Thatavarti
+                      </h3>
+                      <p className="mt-1 text-xs font-medium leading-5 text-white/75">
+                        Founder &amp; CEO of OxyLoans and ASKOXY.AI
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                    <a
+                      href="/knee-gpt"
+                      className={`${focus} inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7fd3c8] to-[#5eead4] px-6 py-3 text-sm font-extrabold text-[#12263a] shadow-[0_12px_28px_-10px_rgba(94,234,212,0.55)] transition duration-200 hover:-translate-y-0.5 hover:from-[#9ff0e5] hover:to-[#7fd3c8] sm:w-auto`}
+                    >
+                      <span>Explore KneeGPT Page</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
+                    </a>
+                    <External
+                      href="https://www.askoxy.ai/8f1ece7c-48b4-43bc-a99c-5a7407052d61/8f1ece7c-48b4-43bc-a99c-5a7407052d61/kneegpt"
+                      ariaLabel="Chat with KneeGPT on ASKOXY.AI (opens in a new tab)"
+                      className={`${focus} inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.08] px-6 py-3 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/[0.15] sm:w-auto`}
+                    >
+                      <span>Chat with KneeGPT</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0" />
+                    </External>
+                  </div>
+
+                  <p className="mt-3 text-[11px] font-medium text-white/65 sm:text-xs">
+                    For education only. Not a substitute for medical advice.
+                  </p>
+                </div>
+
+                <a
+                  href="/knee-gpt"
+                  aria-label="Open KneeGPT page to watch reel and start chatting"
+                  className={`${focus} group relative block overflow-hidden rounded-[24px] border border-white/20 bg-[linear-gradient(155deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.04)_100%)] p-5 shadow-[0_24px_50px_-20px_rgba(10,6,36,0.65)] transition duration-300 hover:-translate-y-1 hover:border-[#7fd3c8]/50 sm:p-6`}
+                >
+                  <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#16a596,#5b3cc4)] text-sm font-extrabold text-white shadow-md">
+                        KG
+                      </span>
+                      <div>
+                        <p className="text-sm font-extrabold text-white">
+                          KneeGPT Assistant
+                        </p>
+                        <p className="text-[11px] font-medium text-[#9ff0e5]">
+                          Interactive Knee Health Guide
+                        </p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-[#7fd3c8]/35 bg-[#0b7a70]/35 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#9ff0e5]">
+                      Live
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-2.5">
+                    {[
+                      "What is robotic joint replacement surgery?",
+                      "How does recovery work after knee replacement?",
+                      "Key questions to ask an orthopedic specialist",
+                    ].map((prompt) => (
+                      <div
+                        key={prompt}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 text-xs font-semibold text-white/90 transition group-hover:border-white/20 group-hover:bg-white/[0.1] sm:text-[13px]"
+                      >
+                        <span className="min-w-0 truncate">{prompt}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#7fd3c8]" />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-[#1b2f6b]/90 px-4 py-3 text-xs font-extrabold text-white transition group-hover:bg-[#13224f] sm:text-sm">
+                    <span>Watch Reel &amp; Start Chat</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* =====================================================
             VISIT PLATFORMS
         ===================================================== */}
         <section
