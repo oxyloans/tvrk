@@ -13,11 +13,11 @@ import gold480 from "./assets/opt/gold-480-opt.webp";
 import hiringBanner320 from "./assets/opt/hiring-banner-320.webp";
 import hiringBanner480 from "./assets/opt/hiring-banner-480.webp";
 import hiringBanner640 from "./assets/opt/hiring-banner-640.webp";
+import kneeGptBanner from "./assets/opt/KneeGPT_ AI-powered knee health.webp";
 import hiringFab160 from "./assets/opt/hiring-fab-160.webp";
 import hiringFab360 from "./assets/opt/hiring-fab-360.webp";
 import tollFreeIcon64 from "./assets/opt/toll-free-64.webp";
-import goldOffer480 from "./assets/opt/gold-offer-480.webp";
-import goldOffer640 from "./assets/opt/gold-offer-640.webp";
+import goldOffer480 from "./assets/opt/gold-offer-480.png";
 import subash480 from "./assets/opt/subash-480.webp";
 import subash640 from "./assets/opt/subash.webp";
 import ramadevi480 from "./assets/opt/ramadevi-480.webp";
@@ -51,7 +51,7 @@ const FourPSection = React.lazy(() => import("./FourPSection"));
 const WALKIN_MAP_URL = "https://maps.app.goo.gl/isLGUCdN63q7vG3p7?g_st=iw";
 const HERO_IMAGE = ceoImg430;
 const INSTAGRAM_URL = "https://www.instagram.com/tvradhakrishna/";
-const INSTAGRAM_CARD_IMAGE = instaCardImg;
+const INSTAGRAM_CARD_IMAGE = "https://i.ibb.co/VWHLDt4q/Updated-3-D-Instagram-profile-card.png";
 const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029VbDTFSAHFxOute9NGb1S";
 const YOUTUBE_CHANNEL_URL =
@@ -262,8 +262,7 @@ const OPPORTUNITY_CARDS = [
   },
   {
     name: "Buy 5 Grams. Win 5 Grams",
-    image: goldOffer640,
-    srcSet: `${goldOffer480} 480w, ${goldOffer640} 640w`,
+    image: goldOffer480,
     width: 640,
     height: 303,
     href: "https://www.oxygold.ai/",
@@ -285,6 +284,14 @@ const OPPORTUNITY_CARDS = [
     width: 640,
     height: 303,
     href: "/wearehiring",
+    external: false,
+  },
+  {
+    name: "KneeGPT — AI-powered knee health",
+    image: kneeGptBanner,
+    width: 640,
+    height: 303,
+    href: "/knee-gpt",
     external: false,
   },
   
